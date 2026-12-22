@@ -2,6 +2,7 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { crearBotella, ALTO } from './botella.js';
 import { crearPaisaje, PALETAS } from './paisaje.js';
+import { crearPelicula } from './pelicula.js';
 import { crearCaja, crearPallet, W as CW, D as CD, H as CH } from './caja.js';
 import { crearGuanaco } from './guanaco.js';
 import { limitar, tramo, suave, mezcla, rebote, CHICO } from './recursos.js';
@@ -10,14 +11,18 @@ const FRUTAS = ['durazno', 'frutos', 'naranja'];
 // Cada vino se demora un poco en el centro, pero el viaje nunca se detiene del todo.
 export const sostener = (p, n) => { const x = limitar(p) * (n - 1), a = Math.min(n - 2, Math.floor(x)); if (n < 2) return 0; const f = x - a; return a + f * .34 + suave(tramo(f, .14, .86)) * .66; };
 
-export async function crearMundo({ canvas, secciones, metas, lineas, nombre3d, dorso, pallet, alPaso, quieto, topeTexto, entrada }) {
-  const R = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+export async function crearMundo({ canvas, secciones, metas, lineas, nombre3d, dorso, pallet, alPaso, quieto, topeTexto, entrada, lienzoPelicula, nivelFijo }) {
+  // ¿Hay placa de video? Sin ella el navegador dibuja con el procesador: se usa directamente la versión más liviana.
+  const sinPlaca = (() => { try { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return false; const e = g.getExtension('WEBGL_debug_renderer_info'), n = e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; g.getExtension('WEBGL_lose_context')?.loseContext(); return /swiftshader|llvmpipe|software|basic render/i.test(n) || !document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); } catch { return false; } })();
+  const conVina = entrada === '3d'; let nivel = nivelFijo ?? (sinPlaca ? 3 : 0);   // 0 todo · 1 y 2 menos detalle · 3 viñedo filmado
+  const R = new THREE.WebGLRenderer({ canvas, antialias: nivel < 3, powerPreference: 'high-performance' });
   R.outputColorSpace = THREE.SRGBColorSpace; R.autoClear = false;
-  const escena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, .1, 80);
+  let sucio = true, vw = 1, vh = 1; const escena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, .1, 80);
   const luz = new THREE.DirectionalLight('#fff4e6', 2.1); luz.position.set(-3, 6, 7); escena.add(luz, new THREE.HemisphereLight('#fffaf2', '#b98f6d', 1.75));
 
-  const [vinedo, paisaje] = await Promise.all([entrada === '3d' ? import('./vinedo.js').then((m) => m.crearVinedo()) : null, crearPaisaje()]); escena.add(paisaje.grupo);
-  const bot = new Map(); let sucio = true;
+  let pelicula = null; const filmar = () => { if (!pelicula && conVina) { pelicula = crearPelicula(lienzoPelicula); pelicula.alCargar(() => { sucio = true; }); pelicula.medir(vw, vh); } return pelicula?.listo; };
+  const [vinedo, paisaje] = await Promise.all([conVina && nivel < 3 ? import('./vinedo.js').then((m) => m.crearVinedo()) : null, crearPaisaje()]); escena.add(paisaje.grupo);
+  const bot = new Map();
   const pedir = async (id) => { if (bot.has(id) || !metas[id]) return bot.get(id); const b = await crearBotella(id, metas[id]); b.dorso(dorso(id)); b.ver(false); for (const k of ['tVidrio', 'tEtiqueta', 'tDorso']) R.initTexture(b.u[k].value); escena.add(b.grupo); bot.set(id, b); sucio = true; return b; };
   await pedir(lineas.quara[0]);
 
@@ -39,11 +44,12 @@ export async function crearMundo({ canvas, secciones, metas, lineas, nombre3d, d
     R.compile(escena, cam); sucio = true;
   })().catch((e) => console.error('Carga 3D', e));
 
-  let escalaPx = 1, vw = 1, vh = 1, medio = 1, vertical = false, dist = 9, X0 = .5;
+  let medio = 1, vertical = false, dist = 9, X0 = .5;
   const enc = {}; function encuadrar(d) { if (Math.abs(d - dist) < .002) return; dist = d; medio = Math.tan(14 * Math.PI / 180) * dist * cam.aspect; X0 = vertical ? 0 : Math.min(.62, medio * .16); }
   function medir() {
     vw = canvas.clientWidth; vh = canvas.clientHeight; if (!vw || !vh) return; const a = vw / vh; vertical = a < .9;
-    const dpr = Math.max(.75, Math.min(devicePixelRatio || 1, CHICO ? 1.75 : 2) * escalaPx); R.setPixelRatio(dpr); R.setSize(vw, vh, false);
+    // tope de píxeles: en monitores grandes no se dibuja a resolución completa
+    const dpr = Math.max(.5, Math.min(devicePixelRatio || 1, CHICO ? 1.75 : 2, Math.sqrt(([2.6e6, 1.7e6, 1.3e6, .8e6][nivel]) / (vw * vh)))); pelicula?.medir(vw, vh); R.setPixelRatio(dpr); R.setSize(vw, vh, false);
     dist = 0; cam.aspect = a; cam.updateProjectionMatrix();
     // En pantallas verticales se mide el lugar libre entre el encabezado y el texto, y la escena se ajusta a ese hueco.
     for (const [id, [alto, ancho]] of Object.entries({ quara: [3.14, 0], altura: [3.0, 2.1], single: [3.2, 2.3], fresco: [4.15, 2.75], caja: [3.6, 3.0] })) {
@@ -66,7 +72,7 @@ export async function crearMundo({ canvas, secciones, metas, lineas, nombre3d, d
   }
   const E = {
     inicio(p) {
-      if (vinedo) { const s = base(); s.foto = tramo(p, .02, .80); s.pop = tramo(p, .62, .82); s.letras = tramo(p, .93, 1); s.na = nombre3d(lineas.quara[0]); const k = suave(tramo(p, .78, 1)); s.viaje = -1.4 * (1 - k); fila(s, -2.75 * (1 - k)); return s; }
+      if (conVina) { const s = base(); s.foto = tramo(p, .02, .80); s.pop = tramo(p, .62, .82); s.letras = tramo(p, .93, 1); s.na = nombre3d(lineas.quara[0]); const k = suave(tramo(p, .78, 1)); s.viaje = -1.4 * (1 - k); fila(s, -2.75 * (1 - k)); return s; }
       const s = base(), k = suave(tramo(p, .04, 1)); s.alza = tramo(p, 0, .75); s.letras = tramo(p, .62, .95); s.na = nombre3d(lineas.quara[0]); s.viaje = -1.1 * (1 - k); fila(s, -2.75 * (1 - k)); return s;
     },
     quara(p) {
@@ -140,15 +146,20 @@ export async function crearMundo({ canvas, secciones, metas, lineas, nombre3d, d
       embalaje.caja.sombra.visible = z < .5; embalaje.caja.cerrar(suave(tramo(p, .36, .50)));
       embalaje.bots.forEach((m, i) => { const q = tramo(p, .04 + i * .045, .15 + i * .045), c = 1 - (1 - q) ** 3; m.visible = q > 0 && p < .52; m.position.set(m.userData.x, .04 + (1 - c) * 7, m.userData.z + az); m.rotation.y = (1 - c) * 5; });
     }
-    R.clear(); if (s.foto === null || s.foto > .8 || !vinedo) R.render(escena, cam);
-    if (vinedo && s.foto !== null && s.foto < 1) vinedo.dibujar(R, s.foto, px, py, tiempo);
+    // nivel 3: película sobre el lienzo; el 3D de abajo ni se dibuja mientras ella tapa todo
+    const film = nivel >= 3 && conVina, f = s.foto; if (pelicula) pelicula.dibujar(f ?? 1, film && f !== null ? 1 - tramo(f, .95, 1) : 0);
+    if (film && f !== null && f < .95) return;
+    const q = R.getDrawingBufferSize(new THREE.Vector2()); paisaje.preparar(R, [1, .8, .6, .42][nivel], q.x, q.y);
+    R.clear(); if (f === null || f > .8 || !vinedo || film) R.render(escena, cam);
+    if (vinedo && !film && f !== null && f < 1) vinedo.dibujar(R, f, px, py, tiempo);
   }
-  // Si el equipo no llega a unos 30 cuadros por segundo, baja la resolución y después la cantidad de hojas.
-  let lentos = 0, nivel = 0, dibujo = false;
+  // Si el equipo no llega a unos 26 cuadros por segundo, se pasa a un nivel más liviano.
   let asoma = quieto || document.documentElement.classList.contains('sin-intro') ? 1 : 0, asomando = -1, inclina = 0;
+  let suma = 0, cuantos = 0, dibujo = false;
+  function subirNivel(n) { n = Math.min(3, n); if (n <= nivel) return; nivel = n; if (n === 3) filmar(); else vinedo?.aliviar([1, .65, .42][n]); medir(); }
   function medirRitmo(ms) {
-    if (!dibujo || ms > 1000 || nivel >= 3) return; lentos = ms > 36 ? lentos + 1 : Math.max(0, lentos - .5);
-    if (lentos > 14) { lentos = 0; nivel++; escalaPx = [1, .75, .6, .6][nivel]; if (nivel > 1) vinedo?.aliviar(nivel === 2 ? .65 : .45); medir(); }
+    if (!dibujo || nivel >= 3 || nivelFijo !== undefined || document.hidden || ms > 6000) { suma = cuantos = 0; return; }
+    suma += ms; if (++cuantos < 6) return; const m = suma / cuantos; suma = cuantos = 0; if (m > 130) subirNivel(3); else if (m > 38) subirNivel(CHICO ? Math.min(2, nivel + 1) : nivel + 1);
   }
   function cuadro(t) {
     requestAnimationFrame(cuadro); const real = t - t0, dt = Math.min(.25, real / 1000); t0 = t; medirRitmo(real);
@@ -159,7 +170,7 @@ export async function crearMundo({ canvas, secciones, metas, lineas, nombre3d, d
     const inc = quieto ? 0 : limitar((y - ys) / innerHeight, -1, 1) * .13; if (Math.abs(inc - inclina) > .0004) { inclina += (inc - inclina) * (1 - Math.exp(-dt * 7)); sucio = true; }
     if (asomando >= 0 && asoma < 1) { asomando += dt; asoma = Math.min(1, asomando / 1.5); sucio = true; }
     const clave = y + '|' + ys.toFixed(1) + '|' + punt.sx.toFixed(3) + punt.sy.toFixed(3); if (clave !== ultimo) sucio = true; ultimo = clave;
-    if (!quieto && activo && ys < M[Math.min(3, M.length - 1)].b && t - toque < 6000) { tiempo += dt; sucio = true; }   // brisa en las hojas, hasta un rato después del último gesto
+    if (!quieto && nivel < 2 && activo && ys < M[Math.min(3, M.length - 1)].b && t - toque < 6000) { tiempo += dt; sucio = true; }   // brisa en las hojas, hasta un rato después del último gesto
     dibujo = activo && sucio; if (!dibujo) return; sucio = false;
     const w = donde(ys), id = M[w.i].id;
     if (!quieto && !yaGiro && tInv < 0 && id === 'quara' && w.p < .06) tInv = t + 500;
@@ -167,9 +178,16 @@ export async function crearMundo({ canvas, secciones, metas, lineas, nombre3d, d
     const paso = w.k > .5 ? M[w.i + 1].id + ':0' : id + ':' + (s.paso ?? 0); if (paso !== cuadro.paso) { cuadro.paso = paso; giro = Math.atan2(Math.sin(giro), Math.cos(giro)) * .0; vel = 0; }
     pintar(s); cuadros++; alPaso(w.k > .5 ? M[w.i + 1].id : id, w.k > .5 ? 0 : s.paso ?? 0, w.p, w.k);
   }
-  medir(); requestAnimationFrame(cuadro);
+  medir();
+  // Prueba de velocidad detrás de la presentación: unos cuadros del viñedo y se elige el nivel antes de mostrar nada.
+  if (nivel === 3) await Promise.race([filmar(), new Promise((r) => setTimeout(r, 6000))]);
+  else if (nivelFijo === undefined && conVina) {
+    const gl = R.getContext(), px = new Uint8Array(4), vez = () => { const t = performance.now(); R.clear(); vinedo.dibujar(R, .28, 0, 0, 0); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return performance.now() - t; };
+    vez(); vez(); const m = [vez(), vez(), vez()].sort((a, b) => a - b)[1]; const n = m > (CHICO ? 140 : 62) ? 3 : m > 36 ? 2 : m > 23 ? 1 : 0; if (n) subirNivel(n); if (n === 3) await Promise.race([pelicula.listo, new Promise((r) => setTimeout(r, 6000))]);
+  }
+  sucio = true; requestAnimationFrame(cuadro);
   return {
-    girable, girar, resto, pedir, listo: true,
+    nivel: () => nivel, girable, girar, resto, pedir, listo: true,
     activar(x) { if (x !== activo) { activo = x; sucio = true; } },
     asomar() { if (asoma < 1) asomando = 0; },
     traducir() { for (const [id, b] of bot) b.dorso(dorso(id)); sucio = true; },

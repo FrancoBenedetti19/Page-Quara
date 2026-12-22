@@ -11,7 +11,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 
 let guardado = null; try { guardado = localStorage.getItem('idioma'); } catch {}
 let idioma = params.get('lang') || guardado || 'es'; if (!['es', 'en'].includes(idioma)) idioma = 'es';
-const [es, en, { vinos }, { marcas, acentos }, metas] = await Promise.all([json('i18n-d9526a3e/es.json'), json('i18n-d9526a3e/en.json'), json('data-d9526a3e/vinos.json'), json('data-d9526a3e/marcas.json'), json('data-d9526a3e/botellas.json')]);
+const [es, en, { vinos }, { marcas, acentos }, metas] = await Promise.all([json('i18n-f1757fa5/es.json'), json('i18n-f1757fa5/en.json'), json('data-f1757fa5/vinos.json'), json('data-f1757fa5/marcas.json'), json('data-f1757fa5/botellas.json')]);
 const textos = { es, en };
 const t = (k, v = {}) => { const s = k.split('.').reduce((o, p) => o?.[p], textos[idioma]) ?? k; return s.replace(/\{(\w+)\}/g, (_, n) => v[n] ?? ''); };
 const l = (v, k) => (idioma === 'en' && v[k + '_en']) || v[k] || '';
@@ -166,7 +166,7 @@ function alPaso(id, paso, p) {
 }
 // El 3D descansa cuando una sección opaca tapa toda la pantalla.
 const solidos = $$('.solido');
-function visibles() { const tapa = solidos.some((s) => { const r = s.getBoundingClientRect(); return r.top <= 0 && r.bottom >= innerHeight; }); mundo?.activar(!tapa && !dlg.open); $('#cabecera').classList.toggle('sobre-papel', solidos.some((s) => { const r = s.getBoundingClientRect(); return r.top < 40 && r.bottom > 40; })); $('#cabecera').classList.toggle('sobre-vina', raiz.classList.contains('con-vina') && scrollY > innerHeight * .8 && scrollY < innerHeight * 3.9); $('#cabecera').classList.toggle('sobre-noche', (() => { const r = $('#single').getBoundingClientRect(); return r.top < innerHeight * .45 && r.bottom > innerHeight * .62; })()); $('#cabecera').classList.toggle('arriba', scrollY < innerHeight * .8); }
+function visibles() { const tapa = solidos.some((s) => { const r = s.getBoundingClientRect(); return r.top <= 0 && r.bottom >= innerHeight; }); mundo?.activar(!tapa && !dlg.open); $('#cabecera').classList.toggle('sobre-papel', solidos.some((s) => { const r = s.getBoundingClientRect(); return r.top < 40 && r.bottom > 40; })); $('#cabecera').classList.toggle('sobre-vina', raiz.classList.contains('con-vina') && scrollY > innerHeight * .8 && scrollY < innerHeight * 3.2); $('#cabecera').classList.toggle('sobre-noche', (() => { const r = $('#single').getBoundingClientRect(); return r.top < innerHeight * .45 && r.bottom > innerHeight * .62; })()); $('#cabecera').classList.toggle('arriba', scrollY < innerHeight * .8); }
 addEventListener('scroll', visibles, { passive: true });
 
 // ---------- presentación
@@ -179,10 +179,12 @@ async function presentar() {
   intro.classList.add('dibujar'); let saltado = false, ok; const salto = new Promise((r) => { ok = r; });
   // cualquier gesto (deslizar, tocar o una tecla) adelanta la presentación
   const saltar = (e) => { if (!intro.isConnected || intro.classList.contains('abrir')) return; if (e.cancelable && e.type !== 'keydown') e.preventDefault(); saltado = true; ok(); };
-  for (const ev of ['wheel', 'touchmove', 'pointerdown', 'keydown']) addEventListener(ev, saltar, { passive: false });
+  // solo mientras dura: una escucha así deja la rueda esperando al dibujo en equipos lentos
+  const gestos = ['wheel', 'touchmove', 'pointerdown', 'keydown'], soltar = () => gestos.forEach((ev) => removeEventListener(ev, saltar, { passive: false }));
+  for (const ev of gestos) addEventListener(ev, saltar, { passive: false });
   const espera = (ms) => Promise.race([new Promise((r) => setTimeout(r, ms)), salto]);
   const dibujo = espera(2100).then(() => { intro.classList.add('firma'); return espera(1700); });
-  return { dibujo, abrir() { raiz.classList.remove('cargando'); intro.classList.add('abrir'); setTimeout(fin, saltado ? 900 : 1700); } };
+  return { dibujo, abrir() { soltar(); raiz.classList.remove('cargando'); intro.classList.add('abrir'); setTimeout(fin, saltado ? 900 : 1700); } };
 }
 
 // Distancia desde arriba hasta donde empieza el texto de cada escena, para encuadrar la botella en el lugar libre.
@@ -196,7 +198,7 @@ await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500)
 await Promise.all(['600 100px "Cormorant Garamond"', '700 40px "Alegreya SC"', '400 30px "Alegreya Sans"', '500 30px "Alegreya Sans"', '700 30px "Alegreya Sans"', 'italic 400 30px Alegreya'].map((f) => document.fonts.load(f))).catch(() => {});
 try {
   const pal = porId[lineas.fresco[1]].paletizado;
-  mundo = await crearMundo({ canvas: $('#mundo'), secciones: $$('[data-escena]'), metas, lineas, dorso, quieto, alPaso, topeTexto, entrada, nombre3d: (id) => porId[id].nombre.toUpperCase(), pallet: { porPiso: +pal.cajas_x_piso, pisos: +pal.cajas_x_pallet / +pal.cajas_x_piso } });
+  mundo = await crearMundo({ canvas: $('#mundo'), lienzoPelicula: $('#pelicula'), nivelFijo: params.has('nivel') ? +params.get('nivel') : undefined, secciones: $$('[data-escena]'), metas, lineas, dorso, quieto, alPaso, topeTexto, entrada, nombre3d: (id) => porId[id].nombre.toUpperCase(), pallet: { porPiso: +pal.cajas_x_piso, pisos: +pal.cajas_x_pallet / +pal.cajas_x_piso } });
   $$('.gira').forEach((el) => mundo.girable(el, (e) => { const id = estado[0] === 'fresco' ? lineas.fresco[estado[1]] : ['quara', 'altura', 'single'].includes(estado[0]) ? mundo.cual(e.clientX, e.clientY) : null; if (id) location.hash = id; }));
   raiz.classList.add('con-mundo'); window.__mundo = mundo;
 } catch (e) { console.warn('Sin 3D, se muestran las fotos:', e); raiz.classList.add('sin-mundo'); sin3d = true; activarTarjetas(true); }

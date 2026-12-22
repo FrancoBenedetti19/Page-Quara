@@ -1,1 +1,1 @@
-location.replace(location.pathname + '?v=d9526a3e' + location.hash);
+location.replace(location.pathname + '?v=f1757fa5' + location.hash);

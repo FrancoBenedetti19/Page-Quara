@@ -14,7 +14,7 @@ p { text-wrap: pretty; } a { color: inherit; } button { font: inherit; color: in
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .saltar { position: fixed; left: 12px; top: -80px; z-index: 90; background: var(--tinta); color: var(--papel); padding: 10px 18px; } .saltar:focus { top: 12px; }
 
-#mundo { position: fixed; inset: 0; width: 100%; height: 100lvh; z-index: 0; display: block; }
+#mundo, #pelicula { position: fixed; inset: 0; width: 100%; height: 100lvh; z-index: 0; display: block; } #pelicula { visibility: hidden; pointer-events: none; }
 main, .pie { position: relative; z-index: 1; }
 .solido { background: var(--papel); }
 
@@ -53,7 +53,7 @@ main, .pie { position: relative; z-index: 1; }
 #inicio .fijo > * { position: relative; } #inicio .velo { position: absolute; inset: 0; background: linear-gradient(#f7ebdf 0, #f7ebdf00 46%), linear-gradient(0deg, #1c0a08e6 0, #1c0a0899 26%, #1c0a0800 58%); }
 .baja { font-weight: 700; display: flex; align-items: center; gap: 14px; } .baja::before { content: ""; width: 2px; height: 46px; background: linear-gradient(#fff6e8 50%, #fff6e84d 50%) 0 0 / 100% 200%; }
 @media (prefers-reduced-motion: no-preference) { .baja::before { animation: baja 1.8s cubic-bezier(.6, 0, .3, 1) infinite; } } @keyframes baja { from { background-position: 0 100%; } to { background-position: 0 -100%; } }
-#inicio { --largo: 230; } .con-vina #inicio { --largo: 640; }
+#inicio { --largo: 230; } .con-vina #inicio { --largo: 520; }
 html:not(.con-vina) #inicio { .fijo { justify-content: flex-start; gap: 1.2vh; padding-top: clamp(50px, 6vh, 70px); color: var(--tinta); animation-range: 0 60lvh; } .velo { display: none; } .hero-logo { width: min(34vh, 66vw, 390px); } .hero-pie { position: static; display: block; text-align: center; color: var(--tinta); } h1 { max-width: none; font-size: clamp(1.9rem, 4.2vw, 3.7rem); text-shadow: none; } p { max-width: none; margin-top: 6px; } .baja { position: absolute; left: 50%; translate: -50%; bottom: 24px; margin: 0; background: #fffaf2; padding: 9px 18px; white-space: nowrap; } .baja::before { height: 22px; background-image: linear-gradient(var(--tinta) 50%, #4a1c2440 50%); } }
 /* tarjetas: papel con doble filete, como la etiqueta Altura */
 .tarjetas { position: absolute; inset: 0; pointer-events: none; perspective: 1400px; }
@@ -137,7 +137,7 @@ fieldset label { display: inline-flex; align-items: center; gap: 8px; margin-rig
 @media (prefers-reduced-motion: reduce) { .tarjeta, .tarjeta[data-activa], #ficha { transition: opacity .2s; transform: translateY(-50%); } #ficha, #ficha[open] { transform: none; } }
 
 /* sin WebGL: el contenido queda en flujo normal con fotos */
-.sin-mundo #mundo { display: none; } .sin-mundo .esc { height: auto; } .sin-mundo .fijo { position: static; height: auto; padding: 60px var(--margen); } .sin-mundo #inicio .fijo { min-height: 100svh; background: url(../img/foto/vinedo-m.webp) center / cover; animation: none; } .sin-mundo .tarjetas { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }   .sin-mundo .tarjeta { position: relative; left: auto; top: auto; width: auto; transform: none; opacity: 1; visibility: visible; transition: none; } .sin-mundo .single-texto { position: static; } .sin-mundo #single { background: #1a090c; } .sin-mundo .pista { display: none; }
+.sin-mundo :is(#mundo, #pelicula) { display: none; } .sin-mundo .esc { height: auto; } .sin-mundo .fijo { position: static; height: auto; padding: 60px var(--margen); } .sin-mundo #inicio .fijo { min-height: 100svh; background: url(../img/foto/vinedo-m.webp) center / cover; animation: none; } .sin-mundo .tarjetas { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }   .sin-mundo .tarjeta { position: relative; left: auto; top: auto; width: auto; transform: none; opacity: 1; visibility: visible; transition: none; } .sin-mundo .single-texto { position: static; } .sin-mundo #single { background: #1a090c; } .sin-mundo .pista { display: none; }
 
 @media (max-width: 900px) {
   .tarjeta { width: min(330px, 40vw); padding: 28px 26px; }

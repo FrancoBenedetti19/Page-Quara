@@ -16,9 +16,9 @@ const comun = /* glsl */`
   float ruido(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
   float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 5; i++){ v += a * ruido(p); p = mat2(.8, -.6, .6, .8) * p * 2.04 + 9.; a *= .5; } return v; }
   float gBorde, gPig;                                // 0 = paleta que se va, 1 = la que entra; pigmento acumulado en el borde
-  void aguada(){ vec2 q = gl_FragCoord.xy / uRes; float a = uRes.x / uRes.y, b = mix(1.45, -.45, uMix), x = (q.x - b) * a;
+  void aguada(){ if (uMix <= .001) { gBorde = 0.; gPig = 0.; return; } if (uMix >= .999) { gBorde = 1.; gPig = 0.; return; } vec2 q = gl_FragCoord.xy / uRes; float a = uRes.x / uRes.y, b = mix(1.45, -.45, uMix), x = (q.x - b) * a;
     float n = fbm(vec2(x * 2.2 + uPal.y * 7., q.y * 2.6)) - .5; float d = x + n * .62; gBorde = smoothstep(-.012, .035, d); gPig = exp(-pow((d - .015) / .045, 2.)) * step(.001, uMix) * step(uMix, .999); }
-  vec3 tono(float i, float fila){ i = i * .992 + .004;
+  vec3 tono(float i, float fila){ i = i * .992 + .004; if (gBorde <= 0. || gBorde >= 1.) return texture2D(tPal, vec2(i, 1. - ((gBorde <= 0. ? uPal.x : uPal.y) * 2. + fila + .5) / 26.)).rgb * (1. - .16 * gPig);
     vec3 a = texture2D(tPal, vec2(i, 1. - (uPal.x * 2. + fila + .5) / 26.)).rgb, b = texture2D(tPal, vec2(i, 1. - (uPal.y * 2. + fila + .5) / 26.)).rgb;
     return mix(a, b, gBorde) * (1. - .16 * gPig); }`;
 
@@ -56,7 +56,7 @@ export async function crearPaisaje() {
         c = nombre(nombre(c, tA, uLA), tB, uLB);
         c = cordon(c, 1.12, .34, -.02, .52, .52, uCaida.x);
         c = cordon(c, 1.00, .62, .00, uFase * .38, .0, uCaida.y);
-        c = mix(c, cielo, uNiebla * smoothstep(.40, .16, n.y + (fbm(vec2(p.x * 1.6 - uViaje, p.y * 4.)) - .5) * .20));
+        if (uNiebla > .001) c = mix(c, cielo, uNiebla * smoothstep(.40, .16, n.y + (fbm(vec2(p.x * 1.6 - uViaje, p.y * 4.)) - .5) * .20));
         // viñedo, árboles y cardones: la ilustración entera, sin cortar
         vec2 uv = vec2((p.x + uPunt.x * .035) / (uEsc * AR) + uFase + uViaje, (p.y + uCaida.w + .012) / uEsc);
         float y = clamp(uv.y, .004, .998), ti = texture2D(tT, vec2(uv.x, y)).r; uv.x += sin(uT * 1.5 + uv.x * 22. + y * 9.) * .0010 * (1. - ti) * smoothstep(.12, .5, y);
@@ -72,6 +72,8 @@ export async function crearPaisaje() {
     fragmentShader: comun + `uniform float uAlfaPiso; varying vec3 vW; void main(){ aguada(); vec3 c = mix(uPisoA, uPisoB, gBorde), s = mix(uCieloA, uCieloB, gBorde); c = mix(c, s, smoothstep(-7., 4., vW.z) * .75); gl_FragColor = vec4(c + (hash(gl_FragCoord.xy) - .5) * .016, uAlfaPiso * smoothstep(-9., -6.2, vW.z)); }` }));
   piso.rotation.x = -Math.PI / 2; piso.position.z = 1; piso.renderOrder = 0; grupo.add(piso);
 
+  let rt = null; const chico = new THREE.Scene(), camO = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), copia = new THREE.Mesh(fondo.geometry, new THREE.ShaderMaterial({ uniforms: { t: { value: null } }, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, .9999, 1.); }', fragmentShader: 'uniform sampler2D t; varying vec2 v; void main(){ gl_FragColor = texture2D(t, v); }' }));
+  copia.frustumCulled = false; copia.renderOrder = -10; copia.visible = false; grupo.add(copia);
   function escribir(L, txt) {
     if (L.txt === txt) return; L.txt = txt; const g = L.c.getContext('2d'); g.clearRect(0, 0, 2048, 512); g.textAlign = 'center'; g.fillStyle = '#000'; g.letterSpacing = '18px';
     let s = 420; for (let i = 0; i < 4; i++) { g.font = `600 ${s}px "Cormorant Garamond"`; s = Math.min(420, s * 1940 / g.measureText(txt).width); } g.font = `600 ${s}px "Cormorant Garamond"`; g.fillText(txt, 1024, 256 + s * .33); L.t.needsUpdate = true;
@@ -89,6 +91,12 @@ export async function crearPaisaje() {
     },
     desplegar(pop, frente = 1, alza = 1) {
       const q = (o) => (1 - rebote(tramo(pop, o, o + .6))) * 1.15, b = (1 - alza) * .40; U.uCaida.value.set(q(0) + b * 1.05, q(.1) + b * .85, q(.22) + b, q(.36) + b + (1 - frente) * 1.15); U.uAlfaPiso.value = 1 - tramo(pop, 0, .25);
+    },
+    // escala < 1: se compone aparte en baja resolución
+    preparar(R, escala, w, h) {
+      if (escala >= 1) { if (!fondo.parent || fondo.parent !== grupo) grupo.add(fondo); copia.visible = false; U.uRes.value.set(w, h); return; }
+      const a = Math.max(2, Math.round(w * escala)), b = Math.max(2, Math.round(h * escala)); if (!rt) rt = new THREE.WebGLRenderTarget(a, b, { depthBuffer: false, colorSpace: THREE.NoColorSpace }); if (rt.width !== a || rt.height !== b) rt.setSize(a, b);
+      if (fondo.parent !== chico) chico.add(fondo); copia.visible = true; copia.material.uniforms.t.value = rt.texture; U.uRes.value.set(a, b); R.setRenderTarget(rt); R.render(chico, camO); R.setRenderTarget(null); U.uRes.value.set(w, h);
     },
     acomodar(vertical, x0) { U.uEsc.value = vertical ? .74 : .86; U.uX0.value = x0; },
     mover(viaje, px, py, t) { U.uViaje.value = viaje; U.uPunt.value.set(px, py); U.uT.value = t; },
