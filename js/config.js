@@ -1,6 +1,7 @@
 // Datos que la bodega todavía no mandó. Lo vacío no se muestra.
 // Con ?borrador=1 en la dirección aparecen marcados los lugares pendientes.
 export const CONFIG = {
+  ENTRADA: '3d',       // portada: '3d' (el viñedo) o 'etiqueta' (abre directo en el paisaje). Se prueba con ?entrada=etiqueta
   WHATSAPP: '',        // solo números con código de país
   EMAIL: '',
   DIRECCION: '',

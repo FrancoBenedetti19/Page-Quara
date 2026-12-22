@@ -1,21 +1,134 @@
 {
- "meta": { "titulo": "Viñas de Altura · Quara, Cuesta del Solar y Pecado", "desc": "Catálogo de vinos de Viñas de Altura, San Rafael, Mendoza. Venta por caja a distribuidores e importadores." },
- "nav": { "saltar": "Ir a los vinos", "vinos": "Vinos", "caja": "La caja", "contacto": "Contacto", "idioma": "English" },
- "intro": { "saltar": "Saltar presentación" },
- "hero": { "titulo": "Vinos de San Rafael, Mendoza", "sub": "Quara, Cuesta del Solar y Pecado. Entrá por el viñedo o andá directo al catálogo.", "cta": "Ver vinos", "cta2": "Entrar al viñedo" },
- "quara": { "titulo": "Quara, varietales", "girar": "Arrastrá la botella: atrás está su ficha", "girar_t": "Deslizá de costado para girar la botella", "elegir": "Elegir varietal", "ant": "Vino anterior", "sig": "Vino siguiente" },
- "altura": { "titulo": "Quara Altura", "texto": "Un Malbec y un Torrontés de altura, cosecha 2022, de nuestros viñedos de San Rafael." },
- "single": { "titulo": "Single Vineyard", "sub": "Malbec 2019, Viña Cabra Corral", "texto": "El vino premium de Quara. El guanaco dorado va en relieve sobre el vidrio." },
- "fresco": { "titulo": "Quara Fresco" },
- "vinos": { "titulo": "Nuestros vinos", "lead": "Elegí uno para verlo en 3D, con su ficha técnica y los datos de la caja.", "linea": "Línea", "tipo": "Tipo", "todas": "Todas", "todos": "Todos", "n": "{n} vinos", "n1": "1 vino", "vacio": "No hay vinos con esa combinación.", "limpiar": "Ver todos" },
- "tipos": { "tinto": "Tinto", "blanco": "Blanco", "rosado": "Rosado", "dulce": "Dulce" },
- "caja": { "titulo": "La caja",
-  "p1t": "Seis botellas por caja", "p1": "Vendemos solo por caja: 6 × 750 ml, o 6 × 1.125 ml en las magnum de Cuesta del Solar.",
-  "p2t": "{peso} listos para despachar", "p2": "Es el peso bruto de una caja de seis de Quara Fresco.",
-  "p3t": "{n} cajas por pallet", "p3": "{piso} cajas por piso, {alto} cm de alto y {peso} kg. En Quara Altura y en las magnum cambia: está en cada ficha." },
- "contacto": { "titulo": "Pedinos cajas", "lead": "Contanos qué vinos te interesan y te respondemos con disponibilidad y condiciones.", "whatsapp": "Escribir por WhatsApp", "wa": "Hola, quiero consultar por los vinos de Viñas de Altura.", "mapa": "San Rafael, Mendoza, en el mapa", "instagram": "Instagram" },
- "form": { "nombre": "Nombre", "empresa": "Empresa", "opc": "opcional", "email": "Email", "lugar": "Ciudad y país", "soy": "Soy", "distribuidor": "Distribuidor", "importador": "Importador", "otro": "Otro", "mensaje": "Qué vinos y cuántas cajas", "enviar": "Enviar consulta", "enviando": "Enviando…", "ok": "Consulta enviada. Te respondemos por email.", "error": "No se pudo enviar. Revisá la conexión y probá otra vez.", "prototipo": "Esto es un prototipo: la consulta no se envió. Falta conectar el formulario a un correo de la bodega.", "me_interesa": "Me interesa: {vino}." },
- "ficha": { "ver": "Ver ficha", "cerrar": "Cerrar", "voltear": "Ver el dorso", "frente": "Ver el frente", "girar": "Arrastrá para girar", "cata": "Notas de cata", "analisis": "Análisis", "alcohol": "Alcohol", "acidez": "Acidez total", "azucar": "Azúcar residual", "ph": "pH", "vinedos": "Viñedos", "vendimia": "Vendimia", "vinificacion": "Vinificación", "maridaje": "Maridaje", "caja": "Venta por caja", "presentacion": "Presentación", "ean_caja": "EAN de caja", "ean_botella": "EAN de botella", "peso": "Peso bruto de la caja", "pallet": "Cajas por pallet", "piso": "Cajas por piso", "altura": "Altura del pallet", "peso_pallet": "Peso del pallet", "ean_pronto": "Código de barras próximamente", "pdf": "Descargar ficha técnica (PDF)", "consultar": "Consultar por este vino", "pronto": "La ficha técnica completa llega pronto.", "ant": "Vino anterior", "sig": "Vino siguiente", "caja_de": "Caja de {p}", "botella3d": "Botella de {vino} en 3D. Usá las flechas para girarla." },
- "pie": { "bodega": "Viñas de Altura, San Rafael, Mendoza, Argentina", "venta": "Venta solo por caja.", "legal": "Beber con moderación. Prohibida su venta a menores de 18 años." },
- "borrador": { "aviso": "Modo borrador: se marcan los datos pendientes", "whatsapp": "Falta el número de WhatsApp", "contacto": "Faltan dirección, email y redes", "maridaje": "Falta el maridaje", "historia": "Acá va la historia de la bodega", "frase": "Falta la frase de portada" }
+ "meta": {
+  "titulo": "Viñas de Altura · Quara, Cuesta del Solar y Pecado",
+  "desc": "Catálogo de vinos de Viñas de Altura, San Rafael, Mendoza. Venta por caja a distribuidores e importadores."
+ },
+ "nav": {
+  "saltar": "Ir a los vinos",
+  "vinos": "Vinos",
+  "caja": "La caja",
+  "contacto": "Contacto",
+  "idioma": "English"
+ },
+ "hero": {
+  "titulo": "Vinos de San Rafael, Mendoza",
+  "sub": "Quara, Cuesta del Solar y Pecado.",
+  "baja": "Deslizá para conocerlos",
+  "baja_vina": "Deslizá y entrá al viñedo"
+ },
+ "quara": {
+  "titulo": "Quara, varietales",
+  "girar": "Deslizá la botella: atrás está su ficha",
+  "girar_t": "Tocá el vino para ver su ficha, deslizalo para girarlo"
+ },
+ "altura": {
+  "titulo": "Quara Altura",
+  "texto": "Un Malbec y un Torrontés de altura, cosecha 2022, de nuestros viñedos de San Rafael."
+ },
+ "single": {
+  "titulo": "Single Vineyard",
+  "sub": "Malbec 2019, Viña Cabra Corral",
+  "texto": "El vino premium de Quara. El guanaco dorado va en relieve sobre el vidrio."
+ },
+ "fresco": {
+  "titulo": "Quara Fresco"
+ },
+ "vinos": {
+  "titulo": "Nuestros vinos",
+  "lead": "Elegí uno para verlo en 3D, con su ficha técnica y los datos de la caja.",
+  "linea": "Línea",
+  "tipo": "Tipo",
+  "todas": "Todas",
+  "todos": "Todos",
+  "n": "{n} vinos",
+  "n1": "1 vino",
+  "vacio": "No hay vinos con esa combinación.",
+  "limpiar": "Ver todos"
+ },
+ "tipos": {
+  "tinto": "Tinto",
+  "blanco": "Blanco",
+  "rosado": "Rosado",
+  "dulce": "Dulce"
+ },
+ "caja": {
+  "titulo": "La caja",
+  "p1t": "Seis botellas por caja",
+  "p1": "Vendemos solo por caja: 6 × 750 ml, o 6 × 1.125 ml en las magnum de Cuesta del Solar.",
+  "p2t": "{peso} listos para despachar",
+  "p2": "Es el peso bruto de una caja de seis de Quara Fresco.",
+  "p3t": "{n} cajas por pallet",
+  "p3": "{piso} cajas por piso, {alto} cm de alto y {peso} kg. En Quara Altura y en las magnum cambia: está en cada ficha."
+ },
+ "contacto": {
+  "titulo": "Pedinos cajas",
+  "lead": "Contanos qué vinos te interesan y te respondemos con disponibilidad y condiciones.",
+  "whatsapp": "Escribir por WhatsApp",
+  "wa": "Hola, quiero consultar por los vinos de Viñas de Altura.",
+  "mapa": "San Rafael, Mendoza, en el mapa",
+  "instagram": "Instagram"
+ },
+ "form": {
+  "nombre": "Nombre",
+  "empresa": "Empresa",
+  "opc": "opcional",
+  "email": "Email",
+  "lugar": "Ciudad y país",
+  "soy": "Soy",
+  "distribuidor": "Distribuidor",
+  "importador": "Importador",
+  "otro": "Otro",
+  "mensaje": "Qué vinos y cuántas cajas",
+  "enviar": "Enviar consulta",
+  "enviando": "Enviando…",
+  "ok": "Consulta enviada. Te respondemos por email.",
+  "error": "No se pudo enviar. Revisá la conexión y probá otra vez.",
+  "prototipo": "Esto es un prototipo: la consulta no se envió. Falta conectar el formulario a un correo de la bodega.",
+  "me_interesa": "Me interesa: {vino}."
+ },
+ "ficha": {
+  "ver": "Ver ficha",
+  "cerrar": "Cerrar",
+  "cata": "Notas de cata",
+  "analisis": "Análisis",
+  "alcohol": "Alcohol",
+  "acidez": "Acidez total",
+  "azucar": "Azúcar residual",
+  "ph": "pH",
+  "vinedos": "Viñedos",
+  "vendimia": "Vendimia",
+  "vinificacion": "Vinificación",
+  "maridaje": "Maridaje",
+  "caja": "Venta por caja",
+  "presentacion": "Presentación",
+  "ean_caja": "EAN de caja",
+  "ean_botella": "EAN de botella",
+  "peso": "Peso bruto de la caja",
+  "pallet": "Cajas por pallet",
+  "piso": "Cajas por piso",
+  "altura": "Altura del pallet",
+  "peso_pallet": "Peso del pallet",
+  "ean_pronto": "Código de barras próximamente",
+  "pdf": "Descargar ficha técnica (PDF)",
+  "consultar": "Consultar por este vino",
+  "pronto": "La ficha técnica completa llega pronto.",
+  "ant": "Vino anterior",
+  "sig": "Vino siguiente",
+  "caja_de": "Caja de {p}",
+  "botella3d": "Botella de {vino} en 3D. Usá las flechas para girarla.",
+  "pista": "Deslizá la botella y mirá el dorso"
+ },
+ "pie": {
+  "bodega": "Viñas de Altura, San Rafael, Mendoza, Argentina",
+  "venta": "Venta solo por caja.",
+  "legal": "Beber con moderación. Prohibida su venta a menores de 18 años."
+ },
+ "borrador": {
+  "aviso": "Modo borrador: se marcan los datos pendientes",
+  "whatsapp": "Falta el número de WhatsApp",
+  "contacto": "Faltan dirección, email y redes",
+  "maridaje": "Falta el maridaje",
+  "historia": "Acá va la historia de la bodega",
+  "frase": "Falta la frase de portada"
+ }
 }

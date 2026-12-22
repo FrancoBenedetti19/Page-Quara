@@ -12,7 +12,9 @@
 <link rel="preload" href="img/logos/vinas-de-altura.webp" as="image" crossorigin>
 <link rel="stylesheet" href="css/fuentes.css">
 <link rel="stylesheet" href="css/estilos.css">
-<script>if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash.length > 1 || /[?&]sin-intro/.test(location.search)) document.documentElement.classList.add('sin-intro');</script>
+<script>if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash.length > 1 || /[?&]sin-intro/.test(location.search)) document.documentElement.classList.add('sin-intro');
+// Si se corta la red mientras carga el sitio, se intenta una vez más en lugar de dejar la presentación tapando todo.
+addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') { try { if (+sessionStorage.getItem('reintento') < 2) { sessionStorage.setItem('reintento', +sessionStorage.getItem('reintento') + 1); setTimeout(function () { location.reload(); }, 800); } } catch (x) {} } }, true);</script>
 </head>
 <body>
 <a class="saltar" href="#vinos" data-t="nav.saltar">Ir a los vinos</a>
@@ -23,7 +25,6 @@
     <svg class="intro-guanaco" id="intro-guanaco" viewBox="0 0 1590 2010" aria-hidden="true"></svg>
     <span class="logo-vda" role="img" aria-label="Viñas de Altura"></span>
   </div>
-  <button type="button" class="intro-saltar" id="intro-saltar" data-t="intro.saltar">Saltar presentación</button>
 </div>
 
 <canvas id="mundo" aria-hidden="true"></canvas>
@@ -39,22 +40,22 @@
 </header>
 
 <main>
-  <section class="esc" id="inicio" data-escena="inicio" style="--largo:360">
+  <section class="esc" id="inicio" data-escena="inicio" >
     <div class="fijo">
+      <div class="velo"></div>
       <span class="logo-vda hero-logo" role="img" aria-label="V·D·A, Viñas de Altura"></span>
       <div class="hero-pie">
         <h1 data-t="hero.titulo">Vinos de San Rafael, Mendoza</h1>
         <p id="hero-sub" data-t="hero.sub"></p>
-        <p class="acciones"><a class="boton" href="#vinos" data-t="hero.cta">Ver vinos</a><a class="boton hueco" href="#quara" data-t="hero.cta2">Entrar al viñedo</a></p>
+        <p class="baja" data-t="hero.baja"></p>
       </div>
     </div>
   </section>
 
-  <section class="esc" id="quara" data-escena="quara" style="--largo:760" aria-labelledby="t-quara">
+  <section class="esc" id="quara" data-escena="quara" style="--largo:980" aria-labelledby="t-quara">
     <div class="fijo gira" id="gira-quara">
       <h2 class="vh" id="t-quara" data-t="quara.titulo"></h2>
       <div class="tarjetas" id="tarjetas-quara"></div>
-      <div class="pasos" id="pasos-quara"></div>
       <p class="pista" id="pista"><span class="solo-mouse" data-t="quara.girar"></span><span class="solo-tacto" data-t="quara.girar_t"></span></p>
     </div>
   </section>
@@ -119,7 +120,7 @@
   <div class="ficha-3d" id="ficha-3d">
     <img id="ficha-img" alt="">
     <canvas id="vitrina" tabindex="0" role="img"></canvas>
-    <div class="ficha-ctl"><button type="button" id="voltear" class="boton hueco"></button></div>
+    <p class="ficha-pista" data-t="ficha.pista"></p>
   </div>
   <div class="ficha-txt" id="ficha-txt"></div>
   <div class="ficha-nav">

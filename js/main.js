@@ -6,7 +6,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const params = new URLSearchParams(location.search), BORRADOR = params.has('borrador');
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const raiz = document.documentElement;
-const json = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
+const json = (u, n = 3) => fetch(u).then((r) => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }).catch((e) => { if (n <= 1) throw e; return new Promise((r) => setTimeout(r, 700)).then(() => json(u, n - 1)); });
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 let guardado = null; try { guardado = localStorage.getItem('idioma'); } catch {}
@@ -36,11 +36,11 @@ function pintarTextos() {
   raiz.lang = idioma; document.title = t('meta.titulo'); $('meta[name=description]').content = t('meta.desc');
   $$('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t); });
   $('#idioma').lang = idioma === 'es' ? 'en' : 'es';
+  $('.baja').textContent = t(raiz.classList.contains('con-vina') ? 'hero.baja_vina' : 'hero.baja');
   if (CONFIG.FRASE_HERO[idioma]) $('#hero-sub').textContent = CONFIG.FRASE_HERO[idioma];
   const Q = marcas[0];
   const tarjeta = (v, i, extra = '') => `<article class="tarjeta" data-i="${i}" style="--acento:${color(v)}">${logo(Q)}${extra}<h3 style="font-family:${esc(Q.tipografia).replace(/"/g, "'")}">${esc(corto(v))}</h3>${v.varietal && v.varietal !== v.nombre ? `<p class="varietal">${esc(l(v, 'varietal'))}</p>` : ''}<p class="cata">${esc(l(v, 'notas_cata').split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.'))}</p>${analisis(v).length ? `<dl>${analisis(v).map(([k, x]) => `<div><dt>${k}</dt><dd>${x}</dd></div>`).join('')}</dl>` : ''}${btnFicha(v)}</article>`;
   $('#tarjetas-quara').innerHTML = lineas.quara.map((id, i) => tarjeta(porId[id], i)).join('');
-  $('#pasos-quara').innerHTML = `<button type="button" class="redondo" data-d="-1" aria-label="${t('quara.ant')}">←</button><div role="group" aria-label="${t('quara.elegir')}">${lineas.quara.map((id, i) => `<button type="button" class="punto" data-i="${i}" style="--acento:${color(porId[id])}" aria-label="${esc(porId[id].nombre)}" title="${esc(porId[id].nombre)}"></button>`).join('')}</div><button type="button" class="redondo" data-d="1" aria-label="${t('quara.sig')}">→</button>`;
   $('#tarjetas-fresco').innerHTML = lineas.fresco.map((id, i) => tarjeta(porId[id], i, '<p class="sublinea">Fresco</p>')).join('');
   $('#tarjeta-altura').innerHTML = `${logo(Q)}<h2 id="t-altura" style="font-family:'Cormorant Garamond',serif">Altura</h2><p class="cata">${t('altura.texto')}</p><ul class="lista-vinos">${lineas.altura.map((id) => { const v = porId[id]; return `<li><a href="#${id}"><b>${esc(v.nombre)}</b><span>${analisis(v)[0]?.[1] ?? ''}</span></a></li>`; }).join('')}</ul>`;
   $('#tarjeta-altura').style.setProperty('--acento', acentos.plata);
@@ -98,7 +98,7 @@ function inclinar(c) {
 }
 
 // ---------- ficha
-const dlg = $('#ficha'); let actual = null, vitrina = null, dado = false, sin3d = false;
+const dlg = $('#ficha'); let actual = null, vitrina = null, sin3d = false;
 function barras(c) {      // EAN-13 real, dibujado desde el número
   if (!/^\d{13}$/.test(c) || [...c].reduce((s, d, i) => s + d * (i % 2 ? 3 : 1), 0) % 10) return '';
   const A = ['0001101', '0011001', '0010011', '0111101', '0100011', '0110001', '0101111', '0111011', '0110111', '0001011'], P = ['LLLLLL', 'LLGLGG', 'LLGGLG', 'LLGGGL', 'LGLLGG', 'LGGLLG', 'LGGGLL', 'LGLGLG', 'LGLGGL', 'LGGLGL'][c[0]], inv = (s) => [...s].map((b) => 1 - b).join('');
@@ -120,18 +120,17 @@ function pintarFicha() {
     ${v.maridaje ? `<h2>${t('ficha.maridaje')}</h2><p>${esc(l(v, 'maridaje'))}</p>` : BORRADOR ? `<p class="falta">${t('borrador.maridaje')}</p>` : ''}
     ${v.presentacion ? `<h2>${t('ficha.caja')}</h2><dl class="datos">${dato('presentacion', formato(v))}${dato('peso', kg(v.peso_bruto_caja))}${dato('pallet', P.cajas_x_pallet)}${dato('piso', P.cajas_x_piso)}${dato('altura', num(P.altura_cm), ' cm')}${dato('peso_pallet', num(P.peso_pallet_kg), ' kg')}${v.ean_caja ? ean('ficha.ean_caja', v.ean_caja) + ean('ficha.ean_botella', v.ean_botella) : `<div class="con-ean"><dt>EAN</dt><dd>${t('ficha.ean_pronto')}</dd></div>`}</dl>` : ''}
     <p class="acciones"><a class="boton" href="#contacto" data-consulta="${v.id}">${t('ficha.consultar')}</a>${tienePdf ? `<a class="boton hueco" href="pdf/${idioma === 'en' ? 'en/' : ''}${v.id}.pdf" download>${t('ficha.pdf')}</a>` : ''}</p>`;
-  $('#voltear').textContent = t(dado ? 'ficha.frente' : 'ficha.voltear'); $('#vitrina').setAttribute('aria-label', t('ficha.botella3d', { vino: nombreCompleto(v) }));
+  $('#vitrina').setAttribute('aria-label', t('ficha.botella3d', { vino: nombreCompleto(v) }));
   $('#ficha-img').src = v.foto; $('#ficha-img').alt = nombreCompleto(v);
   $('#ficha-ant').setAttribute('aria-label', t('ficha.ant')); $('#ficha-sig').setAttribute('aria-label', t('ficha.sig')); $('#ficha-x').setAttribute('aria-label', t('ficha.cerrar'));
 }
 function abrir(id) {
-  actual = porId[id]; dado = false; pintarFicha(); if (!dlg.open) dlg.showModal(); $('#ficha-txt').scrollTop = 0; dlg.scrollTop = 0; mundo?.activar(false);
+  actual = porId[id]; pintarFicha(); if (!dlg.open) dlg.showModal(); $('#ficha-txt').scrollTop = 0; dlg.scrollTop = 0; mundo?.activar(false);
   if (sin3d) return; try { vitrina ??= crearVitrina($('#vitrina'), metas, dorso, quieto); dlg.classList.add('con-3d'); vitrina.mostrar(id).catch(() => dlg.classList.remove('con-3d')); } catch { sin3d = true; dlg.classList.remove('con-3d'); }
 }
 const vecino = (d) => { const i = vinos.indexOf(actual); history.replaceState(null, '', '#' + vinos[(i + d + vinos.length) % vinos.length].id); ruta(); };
 function ruta() { const id = decodeURIComponent(location.hash.slice(1)); if (porId[id]) abrir(id); else if (dlg.open) dlg.close(); }
 dlg.addEventListener('close', () => { vitrina?.parar(); actual = null; visibles(); if (porId[location.hash.slice(1)]) history.replaceState(null, '', location.pathname + location.search); });
-$('#voltear').addEventListener('click', () => { dado = !dado; vitrina?.voltear(dado); $('#voltear').textContent = t(dado ? 'ficha.frente' : 'ficha.voltear'); });
 $('#ficha-ant').addEventListener('click', () => vecino(-1)); $('#ficha-sig').addEventListener('click', () => vecino(1));
 $('#vitrina').addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); vitrina?.giro(e.key === 'ArrowLeft' ? -.6 : .6); } });
 addEventListener('hashchange', ruta);
@@ -146,13 +145,9 @@ form.addEventListener('submit', async (e) => {
 });
 
 // ---------- navegación
-const irA = (y) => scrollTo({ top: y, behavior: quieto ? 'auto' : 'smooth' });
-const rango = (s) => { const r = s.getBoundingClientRect(), a = r.top + scrollY; return [a, a + r.height - innerHeight]; };
-const pasoA = (i) => { const [a, b] = rango($('#quara')); irA(a + (b - a) * Math.min(1, Math.max(0, i / (lineas.quara.length - 1)))); };
 document.addEventListener('click', (e) => {
   const c = e.target.closest('[data-consulta]'); if (c) { const m = $('#f-mensaje'), x = t('form.me_interesa', { vino: nombreCompleto(porId[c.dataset.consulta]) }); if (!m.value.includes(x)) m.value = (m.value ? m.value.trim() + '\n' : '') + x; dlg.close(); }
   const chip = e.target.closest('.chip'); if (chip) filtrar(chip.dataset.k, chip.dataset.v);
-  const p = e.target.closest('#pasos-quara button'); if (p) pasoA(p.dataset.d ? pasoActual + +p.dataset.d : +p.dataset.i);
 });
 $('#limpiar').addEventListener('click', () => { filtro.linea = filtro.tipo = ''; pintarFiltros(); aplicar(); });
 $('#idioma').addEventListener('click', () => { idioma = idioma === 'es' ? 'en' : 'es'; try { localStorage.setItem('idioma', idioma); } catch {} pintarTextos(); mundo?.traducir(); });
@@ -163,7 +158,6 @@ function activarTarjetas(forzar) {
   const [id, paso] = estado; if (id === 'quara') pasoActual = paso;
   const poner = (cont, i) => $$('.tarjeta', $(cont)).forEach((c) => { const si = +c.dataset.i === i; c.toggleAttribute('data-activa', si); c.inert = !si && !raiz.classList.contains('sin-mundo'); });
   poner('#tarjetas-quara', id === 'quara' ? paso : id === 'inicio' ? 0 : pasoActual); if (id === 'fresco' || forzar) poner('#tarjetas-fresco', id === 'fresco' ? paso : 0); if (id === 'caja' || forzar) poner('#tarjetas-caja', id === 'caja' ? pasoCaja : 0);
-  $$('#pasos-quara .punto').forEach((b, i) => (i === pasoActual ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
 }
 let pasoCaja = 0;
 function alPaso(id, paso, p) {
@@ -172,7 +166,7 @@ function alPaso(id, paso, p) {
 }
 // El 3D descansa cuando una sección opaca tapa toda la pantalla.
 const solidos = $$('.solido');
-function visibles() { const tapa = solidos.some((s) => { const r = s.getBoundingClientRect(); return r.top <= 0 && r.bottom >= innerHeight; }); mundo?.activar(!tapa && !dlg.open); $('#cabecera').classList.toggle('sobre-papel', solidos.some((s) => { const r = s.getBoundingClientRect(); return r.top < 40 && r.bottom > 40; })); $('#cabecera').classList.toggle('sobre-noche', (() => { const r = $('#single').getBoundingClientRect(); return r.top < innerHeight * .45 && r.bottom > innerHeight * .62; })()); $('#cabecera').classList.toggle('arriba', scrollY < innerHeight * .8); }
+function visibles() { const tapa = solidos.some((s) => { const r = s.getBoundingClientRect(); return r.top <= 0 && r.bottom >= innerHeight; }); mundo?.activar(!tapa && !dlg.open); $('#cabecera').classList.toggle('sobre-papel', solidos.some((s) => { const r = s.getBoundingClientRect(); return r.top < 40 && r.bottom > 40; })); $('#cabecera').classList.toggle('sobre-vina', raiz.classList.contains('con-vina') && scrollY > innerHeight * .8 && scrollY < innerHeight * 3.9); $('#cabecera').classList.toggle('sobre-noche', (() => { const r = $('#single').getBoundingClientRect(); return r.top < innerHeight * .45 && r.bottom > innerHeight * .62; })()); $('#cabecera').classList.toggle('arriba', scrollY < innerHeight * .8); }
 addEventListener('scroll', visibles, { passive: true });
 
 // ---------- presentación
@@ -183,21 +177,27 @@ async function presentar() {
   const svg = await fetch('img/logos/guanaco.svg').then((r) => r.text()), d = svg.match(/ d="([^"]+)"/)[1], sub = d.split(/(?=M )/).filter((x) => x.length > 60);
   g.innerHTML = sub.map((x, i) => `<path class="trazo" pathLength="1" d="${x}" style="--i:${i}"/>`).join('') + `<path class="tinta" fill-rule="evenodd" d="${d}"/>`;
   intro.classList.add('dibujar'); let saltado = false, ok; const salto = new Promise((r) => { ok = r; });
-  $('#intro-saltar').addEventListener('click', () => { saltado = true; ok(); });
+  // cualquier gesto (deslizar, tocar o una tecla) adelanta la presentación
+  const saltar = (e) => { if (!intro.isConnected || intro.classList.contains('abrir')) return; if (e.cancelable && e.type !== 'keydown') e.preventDefault(); saltado = true; ok(); };
+  for (const ev of ['wheel', 'touchmove', 'pointerdown', 'keydown']) addEventListener(ev, saltar, { passive: false });
   const espera = (ms) => Promise.race([new Promise((r) => setTimeout(r, ms)), salto]);
   const dibujo = espera(2100).then(() => { intro.classList.add('firma'); return espera(1700); });
   return { dibujo, abrir() { raiz.classList.remove('cargando'); intro.classList.add('abrir'); setTimeout(fin, saltado ? 900 : 1700); } };
 }
 
+// Distancia desde arriba hasta donde empieza el texto de cada escena, para encuadrar la botella en el lugar libre.
+const topeTexto = (id) => { const xs = $$({ quara: '#tarjetas-quara .tarjeta', altura: '#tarjeta-altura', single: '#single-texto', fresco: '#tarjetas-fresco .tarjeta', caja: '#tarjetas-caja .tarjeta' }[id]).map((e) => e.offsetTop); return Math.min(...xs); };
+
 // ---------- arranque
+const entrada = ['3d', 'etiqueta'].includes(params.get('entrada')) ? params.get('entrada') : CONFIG.ENTRADA; raiz.classList.toggle('con-vina', entrada === '3d');
 pintarTextos(); if (BORRADOR) document.body.insertAdjacentHTML('beforeend', `<p class="borrador">${t('borrador.aviso')}</p>`);
 const pres = await presentar().catch(() => ({ dibujo: Promise.resolve(), abrir() { raiz.classList.remove('cargando'); $('#intro')?.remove(); } }));
 await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]);
 await Promise.all(['600 100px "Cormorant Garamond"', '700 40px "Alegreya SC"', '400 30px "Alegreya Sans"', '500 30px "Alegreya Sans"', '700 30px "Alegreya Sans"', 'italic 400 30px Alegreya'].map((f) => document.fonts.load(f))).catch(() => {});
 try {
   const pal = porId[lineas.fresco[1]].paletizado;
-  mundo = await crearMundo({ canvas: $('#mundo'), secciones: $$('[data-escena]'), metas, lineas, dorso, quieto, alPaso, nombre3d: (id) => porId[id].nombre.toUpperCase(), pallet: { porPiso: +pal.cajas_x_piso, pisos: +pal.cajas_x_pallet / +pal.cajas_x_piso } });
-  $$('.gira').forEach((el) => mundo.girable(el, () => { const id = { quara: lineas.quara[pasoActual], single: lineas.single[0], fresco: lineas.fresco[estado[1]] }[estado[0]]; if (id) location.hash = id; }));
+  mundo = await crearMundo({ canvas: $('#mundo'), secciones: $$('[data-escena]'), metas, lineas, dorso, quieto, alPaso, topeTexto, entrada, nombre3d: (id) => porId[id].nombre.toUpperCase(), pallet: { porPiso: +pal.cajas_x_piso, pisos: +pal.cajas_x_pallet / +pal.cajas_x_piso } });
+  $$('.gira').forEach((el) => mundo.girable(el, (e) => { const id = estado[0] === 'fresco' ? lineas.fresco[estado[1]] : ['quara', 'altura', 'single'].includes(estado[0]) ? mundo.cual(e.clientX, e.clientY) : null; if (id) location.hash = id; }));
   raiz.classList.add('con-mundo'); window.__mundo = mundo;
 } catch (e) { console.warn('Sin 3D, se muestran las fotos:', e); raiz.classList.add('sin-mundo'); sin3d = true; activarTarjetas(true); }
-await pres.dibujo; pres.abrir(); visibles(); ruta();
+await pres.dibujo; pres.abrir(); mundo?.asomar(); visibles(); ruta();

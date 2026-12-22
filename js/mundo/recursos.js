@@ -8,9 +8,10 @@ const cache = new Map();
 export function textura(url, { srgb = false, repetir = false, mip = true } = {}) {
   const k = url + srgb + repetir;
   if (!cache.has(k)) {
-    cache.set(k, cargador.loadAsync(url).then((t) => {
+    const pedir = () => cargador.loadAsync(url), otra = () => new Promise((r) => setTimeout(r, 700)).then(pedir);
+    cache.set(k, pedir().catch(otra).catch(otra).then((t) => {
       t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-      if (repetir) t.wrapS = THREE.MirroredRepeatWrapping;
+      if (repetir) t.wrapS = repetir === 'espejo' ? THREE.MirroredRepeatWrapping : THREE.RepeatWrapping;
       t.generateMipmaps = mip;
       t.minFilter = mip ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter;
       t.anisotropy = 8;
