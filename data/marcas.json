@@ -1,0 +1,17 @@
+{
+ "_uso": "Sumar una marca: agregá un objeto en 'marcas' (con su logo en img/logos/ y sus líneas) y sus vinos en vinos.json. No hace falta tocar HTML ni CSS.",
+ "marcas": [
+  { "id": "quara", "nombre": "Quara", "logo": "img/logos/quara.svg", "proporcion": 3.56, "tipografia": "\"Cormorant Garamond\", serif", "color": "#4a1c24",
+    "lineas": [
+     { "id": "Quara", "filtro": { "es": "Varietales", "en": "Varietals" }, "destacada": true, "texto": { "es": "Ocho vinos con la cordillera en la etiqueta: un color para cada uno.", "en": "Eight wines with the Andes on the label, each in its own colour." } },
+     { "id": "Quara Single Vineyard", "filtro": { "es": "Single Vineyard", "en": "Single Vineyard" }, "titulo": "Single Vineyard", "fondo": "noche", "texto": { "es": "El vino premium de Quara.", "en": "Quara's premium wine." } },
+     { "id": "Quara Altura", "filtro": { "es": "Altura", "en": "Altura" }, "titulo": "Altura", "fondo": "plata", "texto": { "es": "Malbec y Torrontés de altura, cosecha 2022.", "en": "High-altitude Malbec and Torrontés, 2022 vintage." } },
+     { "id": "Quara Fresco", "filtro": { "es": "Fresco", "en": "Fresco" }, "titulo": "Fresco", "fondo": "fruta", "texto": { "es": "Tres vinos con fruta, para tomar bien fríos.", "en": "Three fruit-flavoured wines, best served well chilled." } }
+    ] },
+  { "id": "cuesta", "nombre": "Cuesta del Solar", "logo": "img/logos/cuesta.svg", "proporcion": 1.478, "tipografia": "\"Pinyon Script\", cursive", "color": "#7b1e3a",
+    "lineas": [ { "id": "Cuesta del Solar", "fondo": "marco", "texto": { "es": "Botellas magnum de 1.125 ml.", "en": "1,125 ml magnum bottles." } } ] },
+  { "id": "pecado", "nombre": "Pecado", "logo": "img/logos/pecado.svg", "proporcion": 4.72, "tipografia": "\"Love Ya Like A Sister\", cursive", "color": "#a81c2c",
+    "lineas": [ { "id": "Pecado", "fondo": "blanco", "texto": { "es": "Un tinto joven y un blanco dulce.", "en": "A young red and a sweet white." } } ] }
+ ],
+ "acentos": { "naranja": "#d9601f", "rojo": "#c1272d", "azul": "#1a6aa3", "magenta": "#bf1d5f", "violeta": "#573b98", "dorado": "#ad7f1a", "rosa": "#d63f7c", "celeste": "#1d86c2", "plata": "#6f777e", "bordo": "#7b1e3a", "durazno": "#d9663a", "frutos rojos": "#b3204f" }
+}
