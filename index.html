@@ -10,12 +10,12 @@
 <link rel="icon" href="img/logos/icono.svg" type="image/svg+xml">
 <style>html{background:#f7ebdf}</style>
 <link rel="preload" href="img/logos/vinas-de-altura.webp" as="image" crossorigin>
-<link rel="stylesheet" href="css-f1757fa5/fuentes.css">
-<link rel="stylesheet" href="css-f1757fa5/estilos.css">
+<link rel="stylesheet" href="css-51ae91d0/fuentes.css">
+<link rel="stylesheet" href="css-51ae91d0/estilos.css">
 <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash.length > 1 || /[?&]sin-intro/.test(location.search)) document.documentElement.classList.add('sin-intro');
 // Si se corta la red mientras carga el sitio, se intenta una vez más en lugar de dejar la presentación tapando todo.
 addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') { try { if (+sessionStorage.getItem('reintento') < 2) { sessionStorage.setItem('reintento', +sessionStorage.getItem('reintento') + 1); setTimeout(function () { location.reload(); }, 800); } } catch (x) {} } }, true);
-fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) { v = v.trim(); var q = new URLSearchParams(location.search); if (/^[0-9a-f]{8}$/.test(v) && v !== 'f1757fa5' && q.get('v') !== v) { q.set('v', v); location.replace(location.pathname + '?' + q + location.hash); } }).catch(function () {});</script>
+fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) { v = v.trim(); var q = new URLSearchParams(location.search); if (/^[0-9a-f]{8}$/.test(v) && v !== '51ae91d0' && q.get('v') !== v) { q.set('v', v); location.replace(location.pathname + '?' + q + location.hash); } }).catch(function () {});</script>
 </head>
 <body>
 <a class="saltar" href="#vinos" data-t="nav.saltar">Ir a los vinos</a>
@@ -130,6 +130,6 @@ fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(function (r) { re
     <form method="dialog"><button class="redondo" id="ficha-x" autofocus>✕</button></form>
   </div>
 </dialog>
-<script type="module" src="js-f1757fa5/main.js"></script>
+<script type="module" src="js-51ae91d0/main.js"></script>
 </body>
 </html>

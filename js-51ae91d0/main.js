@@ -11,7 +11,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 
 let guardado = null; try { guardado = localStorage.getItem('idioma'); } catch {}
 let idioma = params.get('lang') || guardado || 'es'; if (!['es', 'en'].includes(idioma)) idioma = 'es';
-const [es, en, { vinos }, { marcas, acentos }, metas] = await Promise.all([json('i18n-f1757fa5/es.json'), json('i18n-f1757fa5/en.json'), json('data-f1757fa5/vinos.json'), json('data-f1757fa5/marcas.json'), json('data-f1757fa5/botellas.json')]);
+const [es, en, { vinos }, { marcas, acentos }, metas] = await Promise.all([json('i18n-51ae91d0/es.json'), json('i18n-51ae91d0/en.json'), json('data-51ae91d0/vinos.json'), json('data-51ae91d0/marcas.json'), json('data-51ae91d0/botellas.json')]);
 const textos = { es, en };
 const t = (k, v = {}) => { const s = k.split('.').reduce((o, p) => o?.[p], textos[idioma]) ?? k; return s.replace(/\{(\w+)\}/g, (_, n) => v[n] ?? ''); };
 const l = (v, k) => (idioma === 'en' && v[k + '_en']) || v[k] || '';
