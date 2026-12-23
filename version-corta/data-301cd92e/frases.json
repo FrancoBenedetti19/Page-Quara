@@ -1,0 +1,195 @@
+{
+ "_uso": "Frases de venta de cada vino: gancho y bajada. Borrador para que lo apruebe la bodega. Los datos técnicos y las notas de cata oficiales están en vinos.json y no se tocan.",
+ "frases": {
+  "quara-malbec": {
+   "es": {
+    "gancho": "El clásico que nunca falla",
+    "bajada": "Ciruela madura, un toque de especias y taninos dulces. El tinto que se reconoce desde la primera copa."
+   },
+   "en": {
+    "gancho": "The classic that never lets you down",
+    "bajada": "Ripe plum, a touch of spice and sweet tannins. A red you recognise from the very first glass."
+   }
+  },
+  "quara-cabernet-sauvignon": {
+   "es": {
+    "gancho": "Carácter que se queda",
+    "bajada": "Frutos rojos maduros, especias y un final largo, de los que piden seguir la charla."
+   },
+   "en": {
+    "gancho": "Character that lingers",
+    "bajada": "Ripe red fruit, spice and a long finish that keeps the conversation going."
+   }
+  },
+  "quara-merlot": {
+   "es": {
+    "gancho": "Suave de principio a fin",
+    "bajada": "Redondo, elegante y amable. Un tinto que se hace querer enseguida."
+   },
+   "en": {
+    "gancho": "Smooth from start to finish",
+    "bajada": "Round, elegant and easy-going. A red that wins you over right away."
+   }
+  },
+  "quara-syrah": {
+   "es": {
+    "gancho": "Entra suave, deja huella",
+    "bajada": "Frambuesa, especias y un final de flores que sorprende a la mesa."
+   },
+   "en": {
+    "gancho": "Soft at first, hard to forget",
+    "bajada": "Raspberry, spice and a floral finish that surprises the whole table."
+   }
+  },
+  "quara-tannat": {
+   "es": {
+    "gancho": "Intenso y sin pedir permiso",
+    "bajada": "Oscuro, potente, exótico. Para quien busca un tinto distinto a todos."
+   },
+   "en": {
+    "gancho": "Bold, no permission needed",
+    "bajada": "Dark, powerful, exotic. For anyone looking for a red unlike the rest."
+   }
+  },
+  "quara-torrontes": {
+   "es": {
+    "gancho": "Un aroma que no se olvida",
+    "bajada": "Frutas tropicales, cítricos y flores en un blanco fresco y lleno de vida."
+   },
+   "en": {
+    "gancho": "An aroma you will not forget",
+    "bajada": "Tropical fruit, citrus and flowers in a fresh white, full of life."
+   }
+  },
+  "quara-rosado": {
+   "es": {
+    "gancho": "El color de los buenos momentos",
+    "bajada": "Guindas, frutillas y flores. Fresco, suave y muy fácil de querer."
+   },
+   "en": {
+    "gancho": "The colour of good times",
+    "bajada": "Cherries, strawberries and flowers. Fresh, smooth and very easy to love."
+   }
+  },
+  "quara-blanco-dulce": {
+   "es": {
+    "gancho": "Dulce en su punto justo",
+    "bajada": "Fruta blanca, frescura y un final delicado que invita a la sobremesa."
+   },
+   "en": {
+    "gancho": "Just the right kind of sweet",
+    "bajada": "White fruit, freshness and a delicate finish made for lingering at the table."
+   }
+  },
+  "quara-single-vineyard": {
+   "es": {
+    "gancho": "Lo mejor de Quara, en una botella",
+    "bajada": "Un Malbec 2019 nacido en una sola viña. Para regalar, para guardar un recuerdo, para brindar en serio."
+   },
+   "en": {
+    "gancho": "The best of Quara, in one bottle",
+    "bajada": "A 2019 Malbec born in a single vineyard. To give, to remember, to raise a proper toast."
+   }
+  },
+  "quara-torrontes-de-altura-2022": {
+   "es": {
+    "gancho": "La altura se siente en la copa",
+    "bajada": "Expresivo, floral, con un final fresco y vivaz que da ganas de volver."
+   },
+   "en": {
+    "gancho": "Altitude you can taste",
+    "bajada": "Expressive and floral, with a fresh, lively finish you will want to come back to."
+   }
+  },
+  "quara-malbec-de-altura-2022": {
+   "es": {
+    "gancho": "El Malbec, un escalón más arriba",
+    "bajada": "Fruta roja y negra madura, especias y taninos que acarician."
+   },
+   "en": {
+    "gancho": "Malbec, one step higher",
+    "bajada": "Ripe red and black fruit, spice and tannins like velvet."
+   }
+  },
+  "quara-fresco-durazno": {
+   "es": {
+    "gancho": "El verano en una copa",
+    "bajada": "Durazno maduro en un blanco liviano y refrescante. Bien frío, y listo."
+   },
+   "en": {
+    "gancho": "Summer in a glass",
+    "bajada": "Ripe peach in a light, refreshing white. Chill it well and enjoy."
+   }
+  },
+  "quara-fresco-frutos-rojos": {
+   "es": {
+    "gancho": "Fruta recién cortada",
+    "bajada": "Frutilla y mora en un rosado fresco y suave, pensado para compartir."
+   },
+   "en": {
+    "gancho": "Freshly picked fruit",
+    "bajada": "Strawberry and blackberry in a fresh, smooth rosé made for sharing."
+   }
+  },
+  "quara-fresco-naranja": {
+   "es": {
+    "gancho": "El tinto que nadie espera",
+    "bajada": "Vino tinto y naranja: cítrico, frío y distinto de verdad."
+   },
+   "en": {
+    "gancho": "The red nobody sees coming",
+    "bajada": "Red wine and orange: citrusy, chilled and genuinely different."
+   }
+  },
+  "cuesta-del-solar-magnum-tinto": {
+   "es": {
+    "gancho": "Una botella grande para una mesa larga",
+    "bajada": "Tinto joven, frutado y vivaz, en formato magnum."
+   },
+   "en": {
+    "gancho": "A big bottle for a long table",
+    "bajada": "A young, fruity, lively red in magnum format."
+   }
+  },
+  "cuesta-del-solar-magnum-blanco-dulce": {
+   "es": {
+    "gancho": "Dulce, fresco y para compartir",
+    "bajada": "Fruta blanca y un dulzor equilibrado, en tamaño magnum."
+   },
+   "en": {
+    "gancho": "Sweet, fresh and made for sharing",
+    "bajada": "White fruit and balanced sweetness, magnum size."
+   }
+  },
+  "cuesta-del-solar-patero-magnum-tinto-dulce": {
+   "es": {
+    "gancho": "Dulce y envolvente",
+    "bajada": "Fruta roja madura con un toque de flores, en una magnum para compartir."
+   },
+   "en": {
+    "gancho": "Sweet and generous",
+    "bajada": "Ripe red fruit with a touch of flowers, in a magnum made for sharing."
+   }
+  },
+  "pecado-tinto": {
+   "es": {
+    "gancho": "Un pecado bien elegido",
+    "bajada": "Ciruelas, frescura y muy buen final. Joven y sin vueltas."
+   },
+   "en": {
+    "gancho": "A sin well chosen",
+    "bajada": "Plums, freshness and a very good finish. Young and straightforward."
+   }
+  },
+  "pecado-tardio-blanco-dulce": {
+   "es": {
+    "gancho": "La tentación, en versión dulce",
+    "bajada": "Durazno blanco, frescura y un final delicado que pide otra charla."
+   },
+   "en": {
+    "gancho": "Temptation, the sweet version",
+    "bajada": "White peach, freshness and a delicate finish that calls for more conversation."
+   }
+  }
+ }
+}

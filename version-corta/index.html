@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es" class="cargando">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viñas de Altura · Quara, Cuesta del Solar y Pecado</title>
+<meta name="description" content="Catálogo de vinos de Viñas de Altura, San Rafael, Mendoza. Venta por caja a distribuidores e importadores.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7ebdf">
+<link rel="icon" href="img/logos/icono.svg" type="image/svg+xml">
+<style>html{background:#f7ebdf}</style>
+<link rel="preload" href="img/logos/vinas-de-altura.webp" as="image" crossorigin>
+<link rel="stylesheet" href="css-301cd92e/fuentes.css">
+<link rel="stylesheet" href="css-301cd92e/estilos.css">
+<script>if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash.length > 1 || /[?&]sin-intro/.test(location.search)) document.documentElement.classList.add('sin-intro');
+// Si se corta la red mientras carga el sitio, se intenta una vez más en lugar de dejar la presentación tapando todo.
+addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') { try { if (+sessionStorage.getItem('reintento') < 2) { sessionStorage.setItem('reintento', +sessionStorage.getItem('reintento') + 1); setTimeout(function () { location.reload(); }, 800); } } catch (x) {} } }, true);
+fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) { v = v.trim(); var q = new URLSearchParams(location.search); if (/^[0-9a-f]{8}$/.test(v) && v !== '301cd92e' && q.get('v') !== v) { q.set('v', v); location.replace(location.pathname + '?' + q + location.hash); } }).catch(function () {});</script>
+</head>
+<body>
+<a class="saltar" href="#vinos" data-t="nav.saltar">Ir a los vinos</a>
+
+<div class="intro" id="intro">
+  <div class="hoja izq"></div><div class="hoja der"></div>
+  <div class="intro-centro">
+    <svg class="intro-guanaco" id="intro-guanaco" viewBox="0 0 1590 2010" aria-hidden="true"></svg>
+    <span class="logo-vda" role="img" aria-label="Viñas de Altura"></span>
+  </div>
+</div>
+
+<canvas id="mundo" aria-hidden="true"></canvas>
+<canvas id="pelicula" aria-hidden="true"></canvas>
+<canvas class="ola" id="ola" aria-hidden="true"></canvas>
+
+<header class="cabecera" id="cabecera">
+  <a class="marca" href="#inicio">Viñas de Altura</a>
+  <nav>
+    <a href="#vinos" data-t="nav.vinos">Vinos</a>
+    <a href="#caja" data-t="nav.caja">La caja</a>
+    <a href="#contacto" data-t="nav.contacto">Contacto</a>
+    <button type="button" id="idioma" data-t="nav.idioma">English</button>
+  </nav>
+</header>
+
+<main>
+  <section class="esc" id="inicio" data-escena="inicio" >
+    <div class="fijo">
+      <div class="velo"></div>
+      <span class="logo-vda hero-logo" role="img" aria-label="V·D·A, Viñas de Altura"></span>
+      <div class="hero-pie">
+        <h1 data-t="hero.titulo">Vinos de San Rafael, Mendoza</h1>
+        <p id="hero-sub" data-t="hero.sub"></p>
+        <p class="baja" data-t="hero.baja"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="esc" id="quara" data-escena="quara" style="--largo:840" aria-labelledby="t-quara">
+    <div class="fijo gira" id="gira-quara">
+      <h2 class="vh" id="t-quara" data-t="quara.titulo"></h2>
+      <div class="tarjetas" id="tarjetas-quara"></div>
+      <p class="pista" data-t="quara.tocar"></p>
+    </div>
+  </section>
+
+  <section class="esc" id="altura" data-escena="altura" style="--largo:240" aria-labelledby="t-altura">
+    <div class="fijo gira"><div class="tarjetas"><article class="tarjeta" data-activa id="tarjeta-altura"></article></div><p class="pista" data-t="quara.tocar_una"></p></div>
+  </section>
+
+  <section class="esc noche" id="single" data-escena="single" style="--largo:280" aria-labelledby="t-single">
+    <div class="fijo gira"><div class="single-texto" id="single-texto"></div><p class="pista" data-t="quara.tocar"></p></div>
+  </section>
+
+  <section class="esc" id="fresco" data-escena="fresco" style="--largo:440" aria-labelledby="t-fresco">
+    <div class="fijo gira"><h2 class="vh" id="t-fresco" data-t="fresco.titulo"></h2><div class="tarjetas" id="tarjetas-fresco"></div><p class="pista" data-t="quara.tocar_fresco"></p></div>
+  </section>
+
+  <section class="historia" id="bodega" hidden></section>
+
+  <section class="vinos solido" id="vinos" aria-labelledby="t-vinos">
+    <div class="vinos-cab">
+      <h2 id="t-vinos" data-t="vinos.titulo">Nuestros vinos</h2>
+      <p data-t="vinos.lead"></p>
+    </div>
+    <div class="filtros" id="filtros"></div>
+    <div id="grupos"></div>
+    <p class="vacio" id="vacio" hidden><span data-t="vinos.vacio"></span> <button type="button" class="enlace" id="limpiar" data-t="vinos.limpiar"></button></p>
+  </section>
+
+  <section class="esc" id="caja" data-escena="caja" style="--largo:460" aria-labelledby="t-caja">
+    <div class="fijo gira"><h2 class="vh" id="t-caja" data-t="caja.titulo"></h2><div class="tarjetas" id="tarjetas-caja"></div></div>
+  </section>
+
+  <section class="contacto solido" id="contacto" aria-labelledby="t-contacto">
+    <div class="contacto-txt">
+      <h2 id="t-contacto" data-t="contacto.titulo">Pedinos cajas</h2>
+      <p data-t="contacto.lead"></p>
+      <ul id="vias"></ul>
+    </div>
+    <form id="form" novalidate>
+      <div class="campo"><label for="f-nombre" data-t="form.nombre"></label><input id="f-nombre" name="nombre" autocomplete="name" required></div>
+      <div class="campo"><label for="f-empresa"><span data-t="form.empresa"></span> <small data-t="form.opc"></small></label><input id="f-empresa" name="empresa" autocomplete="organization"></div>
+      <div class="campo"><label for="f-email" data-t="form.email"></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="campo"><label for="f-lugar" data-t="form.lugar"></label><input id="f-lugar" name="lugar" required></div>
+      <fieldset class="campo ancho"><legend data-t="form.soy"></legend>
+        <label><input type="radio" name="soy" value="distribuidor" checked><span data-t="form.distribuidor"></span></label>
+        <label><input type="radio" name="soy" value="importador"><span data-t="form.importador"></span></label>
+        <label><input type="radio" name="soy" value="otro"><span data-t="form.otro"></span></label>
+      </fieldset>
+      <div class="campo ancho"><label for="f-mensaje" data-t="form.mensaje"></label><textarea id="f-mensaje" name="mensaje" rows="4" required></textarea></div>
+      <div class="ancho"><button class="boton" data-t="form.enviar"></button><p class="aviso" id="form-aviso" role="status"></p></div>
+    </form>
+  </section>
+</main>
+
+<footer class="pie solido">
+  <span class="logo-vda" role="img" aria-label="Viñas de Altura"></span>
+  <p><span data-t="pie.bodega"></span><br><span data-t="pie.venta"></span></p>
+  <p class="legal" data-t="pie.legal">Beber con moderación. Prohibida su venta a menores de 18 años.</p>
+  <details class="creditos"><summary data-t="pie.creditos">Créditos de las fotos de frutas</summary><p><a href="https://commons.wikimedia.org/wiki/File:Peaches_at_Applecrest_Farm_Orchards_-_20301051291_Cropped.jpg" rel="noopener" target="_blank">Durazno: Allagash Brewing</a> (CC BY 2.0) · <a href="https://commons.wikimedia.org/wiki/File:Erdbeere_(13904891435).jpg" rel="noopener" target="_blank">Frutilla: Tim Reckmann</a> (CC BY 2.0) · <a href="https://commons.wikimedia.org/wiki/File:Strawberries-1239306.jpg" rel="noopener" target="_blank">Frutilla: Robert Owen-Wahl</a> (CC0) · <a href="https://commons.wikimedia.org/wiki/File:Strawberry_on_white_background.jpg" rel="noopener" target="_blank">Frutilla: Joselodos</a> (CC0) · <a href="https://commons.wikimedia.org/wiki/File:Blackberry_closeup.jpg" rel="noopener" target="_blank">Mora: Blackberry closeup, Wikimedia Commons</a> (CC BY 2.0) · <a href="https://commons.wikimedia.org/wiki/File:3-himbeeren-2.jpg" rel="noopener" target="_blank">Frambuesa: MartinThoma</a> (CC0) · <a href="https://commons.wikimedia.org/wiki/File:Blueberries_..._-_Flickr_-_Rosmarie_Voegtli.jpg" rel="noopener" target="_blank">Arándano: Rosmarie Voegtli</a> (CC BY 2.0) · <a href="https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_7945_Merbeingold_Mandarins.jpg" rel="noopener" target="_blank">Cítrico: Carl Davies, CSIRO</a> (CC BY 3.0) · <a href="https://commons.wikimedia.org/wiki/File:20200609Prunus_persica2.jpg" rel="noopener" target="_blank">Hoja: AnRo0002</a> (CC0). <span data-t="pie.creditos_nota"></span></p></details>
+</footer>
+
+<dialog id="ficha" aria-labelledby="ficha-t" closedby="any">
+  <div class="ficha-3d" id="ficha-3d">
+    <span class="ficha-paisaje" id="ficha-paisaje"></span>
+    <img id="ficha-img" alt="">
+    <canvas id="vitrina" tabindex="0" role="img"></canvas>
+  </div>
+  <div class="ficha-pres" id="ficha-pres"></div>
+  <div class="ficha-txt" id="ficha-txt" inert></div>
+  <canvas class="ola" id="ola-ficha" aria-hidden="true"></canvas>
+  <div class="ficha-nav">
+    <button type="button" id="ficha-ant" class="redondo">←</button><button type="button" id="ficha-sig" class="redondo">→</button>
+    <form method="dialog"><button class="redondo" id="ficha-x" autofocus>✕</button></form>
+  </div>
+</dialog>
+<script type="module" src="js-301cd92e/main.js"></script>
+</body>
+</html>

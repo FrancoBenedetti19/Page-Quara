@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "titulo": "Viñas de Altura · Quara, Cuesta del Solar y Pecado",
+  "desc": "Quara, Cuesta del Solar y Pecado: vinos de San Rafael, Mendoza, para cada mesa. Venta por caja a distribuidores e importadores."
+ },
+ "nav": {
+  "saltar": "Ir a los vinos",
+  "vinos": "Vinos",
+  "caja": "La caja",
+  "contacto": "Contacto",
+  "idioma": "English"
+ },
+ "hero": {
+  "titulo": "El sabor de San Rafael",
+  "sub": "Quara, Cuesta del Solar y Pecado: un vino para cada momento.",
+  "baja": "Deslizá y conocé los vinos",
+  "baja_vina": "Deslizá y entrá al viñedo"
+ },
+ "quara": {
+  "titulo": "Quara, varietales",
+  "tocar": "Tocá la botella para descorcharla",
+  "tocar_una": "Tocá una botella para descorcharla",
+  "tocar_fresco": "Tocá la botella para destaparla"
+ },
+ "altura": {
+  "titulo": "Quara Altura",
+  "texto": "Un Malbec y un Torrontés cosecha 2022, con toda la expresión de la altura.",
+  "gancho": "Cuando el vino mira la montaña de frente"
+ },
+ "single": {
+  "titulo": "Single Vineyard",
+  "sub": "Malbec 2019, Viña Cabra Corral",
+  "texto": "Lo mejor de Quara en una sola botella, con su llama dorada: la de la medallita metálica. De una sola viña, para los brindis que importan."
+ },
+ "fresco": {
+  "titulo": "Quara Fresco"
+ },
+ "vinos": {
+  "titulo": "¿Cuál va con vos?",
+  "lead": "Tocá una botella, girala y conocela por dentro.",
+  "linea": "Línea",
+  "tipo": "Tipo",
+  "todas": "Todas",
+  "todos": "Todos",
+  "n": "{n} vinos",
+  "n1": "1 vino",
+  "vacio": "No hay vinos con esa combinación.",
+  "limpiar": "Ver todos"
+ },
+ "tipos": {
+  "tinto": "Tinto",
+  "blanco": "Blanco",
+  "rosado": "Rosado",
+  "dulce": "Dulce"
+ },
+ "caja": {
+  "titulo": "La caja",
+  "p1t": "Seis botellas listas para vender",
+  "p1": "Vendemos por caja de seis, también en tamaño magnum. Abrís, acomodás y ya están en tu mesa o en tu góndola.",
+  "p2t": "Una caja que ya vende",
+  "p2": "Un diseño que llama la atención en el depósito, en la góndola y en la mesa.",
+  "p3t": "Del viñedo a tu negocio",
+  "p3": "Decinos cuánto necesitás, hasta un pallet completo, y lo preparamos para vos."
+ },
+ "contacto": {
+  "titulo": "Sumá nuestros vinos a tu carta",
+  "lead": "Contanos qué buscás y armamos el pedido con vos. Trabajamos por caja, con distribuidores e importadores.",
+  "whatsapp": "Escribir por WhatsApp",
+  "wa": "Hola, quiero consultar por los vinos de Viñas de Altura.",
+  "mapa": "San Rafael, Mendoza, en el mapa",
+  "instagram": "Instagram"
+ },
+ "form": {
+  "nombre": "Nombre",
+  "empresa": "Empresa",
+  "opc": "opcional",
+  "email": "Email",
+  "lugar": "Ciudad y país",
+  "soy": "Soy",
+  "distribuidor": "Distribuidor",
+  "importador": "Importador",
+  "otro": "Otro",
+  "mensaje": "¿Qué vinos te gustaron y cuántas cajas?",
+  "enviar": "Quiero que me contacten",
+  "enviando": "Enviando…",
+  "ok": "Consulta enviada. Te respondemos por email.",
+  "error": "No se pudo enviar. Revisá la conexión y probá otra vez.",
+  "prototipo": "Esto es un prototipo: la consulta no se envió. Falta conectar el formulario a un correo de la bodega.",
+  "me_interesa": "Me interesa: {vino}."
+ },
+ "ficha": {
+  "ver": "Descubrilo",
+  "cerrar": "Cerrar",
+  "cata": "Notas de cata",
+  "analisis": "Análisis",
+  "alcohol": "Alcohol",
+  "acidez": "Acidez total",
+  "azucar": "Azúcar residual",
+  "ph": "pH",
+  "vinedos": "Viñedos",
+  "vendimia": "Vendimia",
+  "vinificacion": "Vinificación",
+  "maridaje": "Maridaje",
+  "caja": "Venta por caja",
+  "presentacion": "Presentación",
+  "ean_caja": "EAN de caja",
+  "ean_botella": "EAN de botella",
+  "peso": "Peso bruto de la caja",
+  "pallet": "Cajas por pallet",
+  "piso": "Cajas por piso",
+  "altura": "Altura del pallet",
+  "peso_pallet": "Peso del pallet",
+  "ean_pronto": "Código de barras próximamente",
+  "pdf": "Descargar en PDF",
+  "consultar": "Lo quiero en mi negocio",
+  "pronto": "Muy pronto vas a poder leer su ficha completa.",
+  "ant": "Vino anterior",
+  "sig": "Vino siguiente",
+  "caja_de": "Caja de {p}",
+  "botella3d": "Botella de {vino} en 3D. Usá las flechas para girarla.",
+  "pista": "Tocá la botella y descubrí su ficha técnica",
+  "tecnica": "Ficha técnica",
+  "volver": "Volver al vino",
+  "cosecha": "Cosecha",
+  "vina": "Viña",
+  "varietal": "Varietal"
+ },
+ "pie": {
+  "bodega": "Viñas de Altura, San Rafael, Mendoza, Argentina",
+  "venta": "Venta solo por caja.",
+  "legal": "Beber con moderación. Prohibida su venta a menores de 18 años.",
+  "creditos": "Créditos de las fotos de frutas",
+  "creditos_nota": "Fotos recortadas y con ajuste de color."
+ },
+ "borrador": {
+  "aviso": "Modo borrador: se marcan los datos pendientes",
+  "whatsapp": "Falta el número de WhatsApp",
+  "contacto": "Faltan dirección, email y redes",
+  "maridaje": "Falta el maridaje",
+  "historia": "Acá va la historia de la bodega",
+  "frase": "Falta la frase de portada"
+ }
+}
