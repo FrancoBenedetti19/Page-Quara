@@ -13,7 +13,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 
 let guardado = null; try { guardado = localStorage.getItem('idioma'); } catch {}
 let idioma = params.get('lang') || guardado || 'es'; if (!['es', 'en'].includes(idioma)) idioma = 'es';
-const [es, en, { vinos }, { marcas, acentos }, metas, { frases }, capitulos] = await Promise.all([json('i18n-0f15f510/es.json'), json('i18n-0f15f510/en.json'), json('data-0f15f510/vinos.json'), json('data-0f15f510/marcas.json'), json('data-0f15f510/botellas.json'), json('data-0f15f510/frases.json'), json('data-0f15f510/capitulos.json')]);
+const [es, en, { vinos }, { marcas, acentos }, metas, { frases }, capitulos] = await Promise.all([json('i18n-d904e385/es.json'), json('i18n-d904e385/en.json'), json('data-d904e385/vinos.json'), json('data-d904e385/marcas.json'), json('data-d904e385/botellas.json'), json('data-d904e385/frases.json'), json('data-d904e385/capitulos.json')]);
 const textos = { es, en };
 const t = (k, v = {}) => { const s = k.split('.').reduce((o, p) => o?.[p], textos[idioma]) ?? k; return s.replace(/\{(\w+)\}/g, (_, n) => v[n] ?? ''); };
 const l = (v, k) => (idioma === 'en' && v[k + '_en']) || v[k] || '';
@@ -139,7 +139,6 @@ function pintarFicha() {
   dlg.style.setProperty('--acento', color(v)); dlg.style.setProperty('--letra', m.tipografia); dlg.style.setProperty('--vino', C.copa); dlg.dataset.fondo = x?.fondo || 'arte';
   guion.pintar({ t, esc, v, C, A: v.analisis || {}, i: idioma, e: idioma === 'es' ? 0 : 1, num, barras, procesos: capitulos.procesos, color: color(v), claro: esClaro(v), uva: v.tipo === 'rosado' ? 'rosa' : esClaro(v) ? 'blanca' : 'tinta', fresco: v.linea === 'Quara Fresco', logo: logo(m), sub: x?.titulo && !corto(v).includes(x.titulo) ? esc(x.titulo) : '', titulo: `${esc(corto(v))}${v.anada ? ` ${v.anada}` : ''}`, nombre: nombreCompleto(v), gancho: esc(frase(v).gancho), bajada: esc(frase(v).bajada), formato: formato(v), kg: kg(v.peso_bruto_caja),
     aroma: (a) => t('aromas.' + a), otrosPh: vinos.filter((o) => o !== v && o.analisis?.ph).map((o) => ({ v: parseFloat(o.analisis.ph.replace(',', '.')), n: esc(nombreCompleto(o)), t: num(o.analisis.ph) })), pdf: v.premium ? '' : `pdf/${idioma === 'en' ? 'en/' : ''}${v.id}.pdf`, siguiente: nombreCompleto(sig) });
-  $('#ficha-paisaje').style.backgroundImage = !x?.fondo && metas[v.id]?.capsula ? `url(img/fondos/${v.id}.webp)` : 'none';
   $('#vitrina').setAttribute('aria-label', t('ficha.botella3d', { vino: nombreCompleto(v) })); $('#ficha-img').src = v.foto; $('#ficha-img').alt = nombreCompleto(v);
   $('#ficha-ant').setAttribute('aria-label', t('ficha.ant')); $('#ficha-sig').setAttribute('aria-label', t('ficha.sig')); $('#ficha-x').setAttribute('aria-label', t('ficha.cerrar')); $('#ficha-volver').textContent = '← ' + t(vista === 'catalogo' ? 'nav.catalogo' : 'ficha.rocola');
 }
