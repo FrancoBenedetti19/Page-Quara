@@ -1,0 +1,891 @@
+{
+ "vinos": {
+  "quara-malbec": {
+   "copa": "#6d0f2e",
+   "aromas": [
+    "ciruela",
+    "pimienta",
+    "especias"
+   ],
+   "vista": {
+    "es": "Color rojo rubí intenso con matices violáceos.",
+    "en": "Deep ruby red with violet hues."
+   },
+   "nariz": {
+    "es": "Notas típicas de la variedad, como ciruelas, pimientas y especias.",
+    "en": "The variety's typical notes of plum, pepper and spice."
+   },
+   "boca": {
+    "es": "Carnoso, de taninos dulces y maduros. Largo final armónico.",
+    "en": "Fleshy, with sweet, ripe tannins. Long, harmonious finish."
+   },
+   "proceso": "tinto",
+   "vendimia": "manana",
+   "marzo": false,
+   "suelo": true
+  },
+  "quara-cabernet-sauvignon": {
+   "copa": "#7a0f24",
+   "aromas": [
+    "frutosrojos",
+    "pimiento",
+    "especias"
+   ],
+   "vista": {
+    "es": "Rojo intenso con matices color rubí.",
+    "en": "Deep red with ruby hues."
+   },
+   "nariz": {
+    "es": "Aromas a frutos rojos maduros y notas típicas de la variedad, como pimiento y especias.",
+    "en": "Aromas of ripe red fruit and the variety's typical notes of bell pepper and spice."
+   },
+   "boca": {
+    "es": "Un cabernet de cuerpo medio, con final persistente.",
+    "en": "A medium-bodied Cabernet with a persistent finish."
+   },
+   "proceso": "tinto",
+   "vendimia": "manana",
+   "marzo": false,
+   "suelo": true
+  },
+  "quara-merlot": {
+   "copa": "#6a1322",
+   "aromas": [
+    "pimientoverde",
+    "frutossecos"
+   ],
+   "vista": {
+    "es": "Color rojo granate, intenso.",
+    "en": "Deep garnet red."
+   },
+   "nariz": {
+    "es": "Combinación armoniosa de pimiento verde, típicos de la variedad y frutos secos.",
+    "en": "A harmonious combination of green pepper, typical of the variety, and dried fruit."
+   },
+   "boca": {
+    "es": "Cuerpo redondo, con taninos maduros, muy suave y elegante.",
+    "en": "Ripe tannins, very smooth and elegant."
+   },
+   "proceso": "tinto",
+   "vendimia": "manana",
+   "marzo": false,
+   "suelo": true
+  },
+  "quara-syrah": {
+   "copa": "#650d34",
+   "aromas": [
+    "frambuesa",
+    "especias",
+    "flores"
+   ],
+   "vista": {
+    "es": "Rojo rubí intenso con tonalidades violáceas.",
+    "en": "Deep ruby red with violet tones."
+   },
+   "nariz": {
+    "es": "Aromas a frambuesas, notas especiadas, y con dejo floral al final.",
+    "en": "Aromas of raspberry, spicy notes and a floral touch at the end."
+   },
+   "boca": {
+    "es": "Taninos dulces, suaves y redondos.",
+    "en": "Sweet, soft and rounded tannins."
+   },
+   "proceso": "tinto",
+   "vendimia": "manana",
+   "marzo": false,
+   "suelo": true
+  },
+  "quara-tannat": {
+   "copa": "#430b27",
+   "aromas": [
+    "frutosrojos",
+    "eucalipto",
+    "especias"
+   ],
+   "vista": {
+    "es": "Color rojo azulado con tonalidades negras.",
+    "en": "Bluish red with black tones."
+   },
+   "nariz": {
+    "es": "Aroma a frutos rojos, eucaliptus y especias.",
+    "en": "Aromas of red fruit, eucalyptus and spice."
+   },
+   "boca": {
+    "es": "Potente, exótico y muy expresivo.",
+    "en": "Powerful, exotic and very expressive."
+   },
+   "proceso": "tinto",
+   "vendimia": "manana",
+   "marzo": false,
+   "suelo": true
+  },
+  "quara-torrontes": {
+   "copa": "#e3cf78",
+   "aromas": [
+    "tropicales",
+    "citricos",
+    "flores"
+   ],
+   "vista": {
+    "es": "Color amarillo claro con tonalidades verdosas, brillante.",
+    "en": "Pale yellow with greenish hues, bright."
+   },
+   "nariz": {
+    "es": "Notas de frutos tropicales, cítricos y de final floral.",
+    "en": "Notes of tropical fruit and citrus on the nose, with a floral finish."
+   },
+   "boca": {
+    "es": "Fresco en boca, vivaz, amplio. De final prolongado.",
+    "en": "Fresh, lively and broad on the palate. Long finish."
+   },
+   "proceso": "torrontes",
+   "vendimia": "manana",
+   "marzo": false,
+   "suelo": true
+  },
+  "quara-rosado": {
+   "copa": "#e56f7d",
+   "aromas": [
+    "guinda",
+    "frutilla",
+    "flores"
+   ],
+   "vista": {
+    "es": "Color rosa carmesí.",
+    "en": "Crimson pink."
+   },
+   "nariz": {
+    "es": "Muy frutado, con notas de guindas, frutillas y flores.",
+    "en": "Very fruity on the nose, with notes of sour cherry, strawberry and flowers."
+   },
+   "boca": {
+    "es": "Muy suave, fresco, persistente y equilibrado.",
+    "en": "Very smooth, fresh, persistent and balanced."
+   },
+   "proceso": "rosado",
+   "vendimia": "manana",
+   "marzo": false,
+   "suelo": true
+  },
+  "quara-blanco-dulce": {
+   "copa": "#e6d27c",
+   "aromas": [
+    "frutasblancas"
+   ],
+   "vista": {
+    "es": "Color amarillo claro con tonos verdosos, límpido y brillante.",
+    "en": "Pale yellow with greenish hues, clear and bright."
+   },
+   "nariz": {
+    "es": "Muy frutado, fresco, delicado y sutil, con notas de frutas blancas.",
+    "en": "Very fruity, fresh, delicate and subtle on the nose, with notes of white fruit."
+   },
+   "boca": {
+    "es": "Redondo y carnoso en boca, equilibrado con final muy suave.",
+    "en": "Round and fleshy on the palate, balanced, with a very smooth finish."
+   },
+   "proceso": "blanco-dulce",
+   "vendimia": "manana",
+   "marzo": false,
+   "suelo": true
+  },
+  "quara-torrontes-de-altura-2022": {
+   "copa": "#e4d587",
+   "aromas": [
+    "tropicales",
+    "flores"
+   ],
+   "vista": {
+    "es": "Color amarillo pálido con tonalidades verdosas brillantes.",
+    "en": "Pale yellow with bright greenish hues."
+   },
+   "nariz": {
+    "es": "Una nariz expresiva, con notas de frutos tropicales y final floral.",
+    "en": "An expressive nose with notes of tropical fruit and a floral finish."
+   },
+   "boca": {
+    "es": "Muy buen volumen, con un final fresco y vivaz.",
+    "en": "Very good volume on the palate, with a fresh, lively finish."
+   },
+   "proceso": "torrontes-altura",
+   "vendimia": "manana",
+   "marzo": true,
+   "suelo": false
+  },
+  "quara-malbec-de-altura-2022": {
+   "copa": "#640d33",
+   "aromas": [
+    "frutosrojos",
+    "mora",
+    "especias"
+   ],
+   "vista": {
+    "es": "Color rojo violáceo intenso y brillante.",
+    "en": "Deep, bright violet red."
+   },
+   "nariz": {
+    "es": "Notas de frutas rojas y negras maduras con toques de especias.",
+    "en": "Notes of ripe red and black fruit with touches of spice."
+   },
+   "boca": {
+    "es": "Taninos suaves y dulces, de cuerpo medio, con un final persistente.",
+    "en": "Soft, sweet tannins on the palate, medium-bodied, with a persistent finish."
+   },
+   "proceso": "tinto-altura",
+   "vendimia": "manana",
+   "marzo": true,
+   "suelo": false
+  },
+  "quara-fresco-durazno": {
+   "copa": "#ecd487",
+   "aromas": [
+    "durazno"
+   ],
+   "vista": {
+    "es": "Color amarillo claro y brillante.",
+    "en": "Pale, bright yellow."
+   },
+   "nariz": {
+    "es": "Aromas de durazno maduro y notas frutales frescas.",
+    "en": "Aromas of ripe peach and fresh fruity notes."
+   },
+   "boca": {
+    "es": "Liviano, refrescante y fácil de tomar.",
+    "en": "Light, refreshing and easy to drink."
+   },
+   "vendimia": null,
+   "marzo": false,
+   "suelo": false
+  },
+  "quara-fresco-frutos-rojos": {
+   "copa": "#e0567a",
+   "aromas": [
+    "frutilla",
+    "mora"
+   ],
+   "vista": {
+    "es": "Color rosa intenso.",
+    "en": "Deep pink."
+   },
+   "nariz": {
+    "es": "Aromas de frutos rojos y moras recién cortadas.",
+    "en": "Aromas of red fruit and freshly picked blackberries."
+   },
+   "boca": {
+    "es": "Fresco, frutado y suave, pensado para compartir bien frío.",
+    "en": "Fresh, fruity and smooth on the palate, made for sharing well chilled."
+   },
+   "vendimia": null,
+   "marzo": false,
+   "suelo": false
+  },
+  "quara-fresco-naranja": {
+   "copa": "#a3182b",
+   "aromas": [
+    "naranja"
+   ],
+   "vista": {
+    "es": "Color rojo vivo.",
+    "en": "Bright red."
+   },
+   "nariz": {
+    "es": "Las notas del vino tinto con aromas cítricos de naranja.",
+    "en": "Red wine notes with citrus aromas of orange."
+   },
+   "boca": {
+    "es": "Fresco, frutado y distinto, para tomar frío y sorprender.",
+    "en": "Fresh, fruity and different on the palate, to drink chilled and surprise."
+   },
+   "vendimia": null,
+   "marzo": false,
+   "suelo": false
+  },
+  "cuesta-del-solar-magnum-tinto": {
+   "copa": "#6b1030",
+   "aromas": [
+    "ciruela"
+   ],
+   "vista": {
+    "es": "Tonalidad rojo intenso con destellos violáceos.",
+    "en": "Deep red with violet glints."
+   },
+   "nariz": {
+    "es": "Fresco, muy frutado, con notas de ciruela madura.",
+    "en": "Fresh and very fruity on the nose, with notes of ripe plum."
+   },
+   "boca": {
+    "es": "Volumen medio, acidez bien equilibrada y un final persistente y placentero.",
+    "en": "Medium-bodied on the palate, with well-balanced acidity and a long, pleasant finish."
+   },
+   "proceso": "cuesta-tinto",
+   "vendimia": "lluvia",
+   "marzo": false,
+   "suelo": true
+  },
+  "cuesta-del-solar-magnum-blanco-dulce": {
+   "copa": "#e6d27c",
+   "aromas": [
+    "frutasblancas"
+   ],
+   "vista": {
+    "es": "Color amarillo claro con tonos verdosos, límpido y brillante.",
+    "en": "Pale yellow with greenish hues, clear and bright."
+   },
+   "nariz": {
+    "es": "Muy frutado, fresco, delicado y sutil, con notas de frutas blancas.",
+    "en": "Very fruity, fresh, delicate and subtle on the nose, with notes of white fruit."
+   },
+   "boca": {
+    "es": "Fresco, joven con un equilibrado dulce final.",
+    "en": "Fresh and young, with a balanced sweet finish."
+   },
+   "proceso": "dulce-marzo",
+   "vendimia": "lluvia",
+   "marzo": false,
+   "suelo": true
+  },
+  "cuesta-del-solar-patero-magnum-tinto-dulce": {
+   "copa": "#6d0f2e",
+   "aromas": [
+    "frutosrojos",
+    "flores"
+   ],
+   "vista": {
+    "es": "Color rojo rubí intenso con atractivos reflejos violáceos.",
+    "en": "Deep ruby red with attractive violet reflections."
+   },
+   "nariz": {
+    "es": "Aromas marcados de frutas rojas maduras, acompañados por suaves notas florales.",
+    "en": "Pronounced aromas of ripe red fruit with soft floral notes."
+   },
+   "boca": {
+    "es": "Dulce, frutado y envolvente, con taninos suaves y una acidez fresca.",
+    "en": "Sweet, fruity and rounded on the palate, with soft tannins and a fresh acidity."
+   },
+   "proceso": "patero",
+   "vendimia": "lluvia",
+   "marzo": false,
+   "suelo": true
+  },
+  "pecado-tinto": {
+   "copa": "#6c1030",
+   "aromas": [
+    "ciruela"
+   ],
+   "vista": {
+    "es": "Color rojo intenso con matices violáceos.",
+    "en": "Deep red with violet hues."
+   },
+   "nariz": {
+    "es": "Muy frutado, fresco, con notas de ciruelas.",
+    "en": "Very fruity, fresh red with notes of plum."
+   },
+   "boca": {
+    "es": "Volumen medio, con acidez equilibrada y muy buen final.",
+    "en": "Medium-bodied, with balanced acidity and a very good finish."
+   },
+   "proceso": "pecado-tinto",
+   "vendimia": "lluvia",
+   "marzo": false,
+   "suelo": true
+  },
+  "pecado-tardio-blanco-dulce": {
+   "copa": "#e6d27c",
+   "aromas": [
+    "duraznoblanco"
+   ],
+   "vista": {
+    "es": "Color amarillo claro con tonos verdosos, límpido y brillante.",
+    "en": "Pale yellow with greenish hues, clear and bright."
+   },
+   "nariz": {
+    "es": "Muy frutado, fresco, delicado y sutil, con notas de durazno blanco.",
+    "en": "Very fruity, fresh, delicate and subtle white with notes of white peach."
+   },
+   "boca": {
+    "es": "Redondo y carnoso en boca, equilibrado con un delicado final.",
+    "en": "Round and fleshy on the palate, balanced, with a delicate finish."
+   },
+   "proceso": "dulce-marzo",
+   "vendimia": "lluvia",
+   "marzo": false,
+   "suelo": true
+  },
+  "quara-single-vineyard": {
+   "copa": "#6d0f2e",
+   "aromas": []
+  }
+ },
+ "procesos": {
+  "tinto": [
+   {
+    "g": [
+     "5 °C",
+     "5 °C"
+    ],
+    "d": [
+     "48 horas",
+     "48 hours"
+    ],
+    "t": [
+     "Reposa en frío antes de empezar.",
+     "It rests in the cold before starting."
+    ],
+    "c": 5
+   },
+   {
+    "g": [
+     "24 a 26 °C",
+     "24 to 26 °C"
+    ],
+    "d": [
+     "unos diez días",
+     "about ten days"
+    ],
+    "t": [
+     "Fermenta con dos remontajes por día, para ganar color y cuerpo.",
+     "It ferments with two pump-overs a day, gaining colour and body."
+    ],
+    "c": 25
+   },
+   {
+    "g": [
+     "Tres semanas",
+     "Three weeks"
+    ],
+    "d": [
+     "de maceración total",
+     "of total maceration"
+    ],
+    "t": [
+     "El vino en contacto con la piel de la uva.",
+     "The wine in contact with the grape skins."
+    ],
+    "c": null
+   },
+   {
+    "g": [
+     "Un segundo tanque",
+     "A second tank"
+    ],
+    "d": [
+     "fermentación maloláctica",
+     "malolactic fermentation"
+    ],
+    "t": [
+     "Donde el vino gana suavidad y se estabiliza.",
+     "Where the wine softens and settles."
+    ],
+    "c": null
+   }
+  ],
+  "tinto-altura": [
+   {
+    "g": [
+     "6 °C",
+     "6 °C"
+    ],
+    "d": [
+     "48 horas",
+     "48 hours"
+    ],
+    "t": [
+     "Reposa en frío antes de empezar.",
+     "It rests in the cold before starting."
+    ],
+    "c": 6
+   },
+   {
+    "g": [
+     "25 a 27 °C",
+     "25 to 27 °C"
+    ],
+    "d": [
+     "fermentación",
+     "fermentation"
+    ],
+    "t": [
+     "Con remontajes diarios, para ganar color y cuerpo.",
+     "With daily pump-overs, gaining colour and body."
+    ],
+    "c": 26
+   },
+   {
+    "g": [
+     "3 semanas",
+     "3 weeks"
+    ],
+    "d": [
+     "de maceración total",
+     "of total maceration"
+    ],
+    "t": [
+     "El vino en contacto con la piel de la uva.",
+     "The wine in contact with the grape skins."
+    ],
+    "c": null
+   },
+   {
+    "g": [
+     "Un segundo tanque",
+     "A second tank"
+    ],
+    "d": [
+     "fermentación maloláctica",
+     "malolactic fermentation"
+    ],
+    "t": [
+     "Donde el vino gana suavidad y se estabiliza.",
+     "Where the wine softens and settles."
+    ],
+    "c": null
+   }
+  ],
+  "torrontes": [
+   {
+    "g": [
+     "5 °C",
+     "5 °C"
+    ],
+    "d": [
+     "48 horas",
+     "48 hours"
+    ],
+    "t": [
+     "Reposa en frío antes de empezar.",
+     "It rests in the cold before starting."
+    ],
+    "c": 5
+   },
+   {
+    "g": [
+     "15 °C",
+     "15 °C"
+    ],
+    "d": [
+     "unos 30 días",
+     "about 30 days"
+    ],
+    "t": [
+     "Fermenta despacio y en frío, para cuidar el aroma.",
+     "It ferments slowly and cool, to protect the aroma."
+    ],
+    "c": 15
+   },
+   {
+    "g": [
+     "15 días más",
+     "15 more days"
+    ],
+    "d": [
+     "de reposo",
+     "of rest"
+    ],
+    "t": [
+     "Después se clarifica, se filtra y se embotella.",
+     "Then it is fined, filtered and bottled."
+    ],
+    "c": null
+   }
+  ],
+  "torrontes-altura": [
+   {
+    "g": [
+     "5 °C",
+     "5 °C"
+    ],
+    "d": [
+     "48 horas",
+     "48 hours"
+    ],
+    "t": [
+     "Reposa en frío antes de empezar.",
+     "It rests in the cold before starting."
+    ],
+    "c": 5
+   },
+   {
+    "g": [
+     "13 °C",
+     "13 °C"
+    ],
+    "d": [
+     "unos 30 días",
+     "about 30 days"
+    ],
+    "t": [
+     "Fermenta despacio y en frío, para cuidar el aroma.",
+     "It ferments slowly and cool, to protect the aroma."
+    ],
+    "c": 13
+   },
+   {
+    "g": [
+     "15 días más",
+     "15 more days"
+    ],
+    "d": [
+     "de reposo",
+     "of rest"
+    ],
+    "t": [
+     "Después se clarifica, se filtra y se embotella.",
+     "Then it is fined, filtered and bottled."
+    ],
+    "c": null
+   }
+  ],
+  "rosado": [
+   {
+    "g": [
+     "Un día",
+     "One day"
+    ],
+    "d": [
+     "con la piel de la uva",
+     "with the grape skins"
+    ],
+    "t": [
+     "Alcanza para darle su color rosa.",
+     "Enough to give it its pink colour."
+    ],
+    "c": null
+   },
+   {
+    "g": [
+     "48 horas",
+     "48 hours"
+    ],
+    "d": [
+     "en frío",
+     "in the cold"
+    ],
+    "t": [
+     "El jugo se limpia solo, sin apuro.",
+     "The juice clears on its own, unhurried."
+    ],
+    "c": 5
+   },
+   {
+    "g": [
+     "15 a 17 °C",
+     "15 to 17 °C"
+    ],
+    "d": [
+     "30 a 45 días",
+     "30 to 45 days"
+    ],
+    "t": [
+     "Fermenta lento, para cuidar la fruta.",
+     "It ferments slowly, to protect the fruit."
+    ],
+    "c": 16
+   }
+  ],
+  "blanco-dulce": [
+   {
+    "g": [
+     "4 horas",
+     "4 hours"
+    ],
+    "d": [
+     "de prensado",
+     "of pressing"
+    ],
+    "t": [
+     "Suave, para sacar solo lo mejor del jugo.",
+     "Gentle, to draw only the best of the juice."
+    ],
+    "c": null
+   },
+   {
+    "g": [
+     "15 °C",
+     "15 °C"
+    ],
+    "d": [
+     "30 a 40 días",
+     "30 to 40 days"
+    ],
+    "t": [
+     "Fermenta despacio y en frío.",
+     "It ferments slowly and cool."
+    ],
+    "c": 15
+   },
+   {
+    "g": [
+     "Frío, y basta",
+     "Cold, and stop"
+    ],
+    "d": [
+     "la fermentación se interrumpe",
+     "fermentation is stopped"
+    ],
+    "t": [
+     "Así conserva su dulzor natural.",
+     "That is how it keeps its natural sweetness."
+    ],
+    "c": 0
+   }
+  ],
+  "cuesta-tinto": [
+   {
+    "g": [
+     "Mediados de abril",
+     "Mid-April"
+    ],
+    "d": [
+     "empieza la vendimia",
+     "harvest begins"
+    ],
+    "t": [
+     "La uva se junta a mano.",
+     "The grapes are picked by hand."
+    ],
+    "c": null
+   },
+   {
+    "g": [
+     "23 a 27 °C",
+     "23 to 27 °C"
+    ],
+    "d": [
+     "14 días",
+     "14 days"
+    ],
+    "t": [
+     "Fermenta con levaduras seleccionadas.",
+     "It ferments with selected yeasts."
+    ],
+    "c": 25
+   }
+  ],
+  "pecado-tinto": [
+   {
+    "g": [
+     "Mediados de abril",
+     "Mid-April"
+    ],
+    "d": [
+     "empieza la vendimia",
+     "harvest begins"
+    ],
+    "t": [
+     "La uva se junta a mano.",
+     "The grapes are picked by hand."
+    ],
+    "c": null
+   },
+   {
+    "g": [
+     "23 a 27 °C",
+     "23 to 27 °C"
+    ],
+    "d": [
+     "14 días",
+     "14 days"
+    ],
+    "t": [
+     "Fermenta con levaduras seleccionadas.",
+     "It ferments with selected yeasts."
+    ],
+    "c": 25
+   }
+  ],
+  "dulce-marzo": [
+   {
+    "g": [
+     "Primeros días de marzo",
+     "First days of March"
+    ],
+    "d": [
+     "empieza la vendimia",
+     "harvest begins"
+    ],
+    "t": [
+     "La uva se junta a mano.",
+     "The grapes are picked by hand."
+    ],
+    "c": null
+   },
+   {
+    "g": [
+     "4 horas",
+     "4 hours"
+    ],
+    "d": [
+     "de maceración",
+     "of maceration"
+    ],
+    "t": [
+     "Un paso corto por la piel de la uva, antes de prensar.",
+     "A short time on the skins before pressing."
+    ],
+    "c": null
+   },
+   {
+    "g": [
+     "14 a 16 °C",
+     "14 to 16 °C"
+    ],
+    "d": [
+     "20 días",
+     "20 days"
+    ],
+    "t": [
+     "Fermenta en frío y se detiene a tiempo: así queda dulce.",
+     "It ferments cool and is stopped in time: that is why it stays sweet."
+    ],
+    "c": 15
+   }
+  ],
+  "patero": [
+   {
+    "g": [
+     "Uva bien madura",
+     "Fully ripe grapes"
+    ],
+    "d": [
+     "cosecha",
+     "harvest"
+    ],
+    "t": [
+     "Para un vino intensamente frutado.",
+     "For an intensely fruity wine."
+    ],
+    "c": null
+   },
+   {
+    "g": [
+     "Con la piel",
+     "On the skins"
+    ],
+    "d": [
+     "maceración y fermentación",
+     "maceration and fermentation"
+    ],
+    "t": [
+     "De ahí salen el color, los aromas y la estructura.",
+     "That is where colour, aroma and structure come from."
+    ],
+    "c": null
+   },
+   {
+    "g": [
+     "Se detiene a tiempo",
+     "Stopped in time"
+    ],
+    "d": [
+     "para conservar el dulzor",
+     "to keep the sweetness"
+    ],
+    "t": [
+     "Y descansa en acero, sin madera, para seguir fresco.",
+     "Then it rests in steel, no oak, to stay fresh."
+    ],
+    "c": null
+   }
+  ]
+ }
+}
