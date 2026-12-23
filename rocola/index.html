@@ -10,12 +10,12 @@
 <link rel="icon" href="img/logos/icono.svg" type="image/svg+xml">
 <style>html{background:#f7ebdf}</style>
 <link rel="preload" href="img/logos/vinas-de-altura.webp" as="image" crossorigin>
-<link rel="stylesheet" href="css-2ed57654/fuentes.css">
-<link rel="stylesheet" href="css-2ed57654/estilos.css">
+<link rel="stylesheet" href="css-0f15f510/fuentes.css">
+<link rel="stylesheet" href="css-0f15f510/estilos.css">
 <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash.length > 1 || /[?&]sin-intro/.test(location.search)) document.documentElement.classList.add('sin-intro');
 // Si se corta la red mientras carga el sitio, se intenta una vez más en lugar de dejar la presentación tapando todo.
 addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') { try { if (+sessionStorage.getItem('reintento') < 2) { sessionStorage.setItem('reintento', +sessionStorage.getItem('reintento') + 1); setTimeout(function () { location.reload(); }, 800); } } catch (x) {} } }, true);
-fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) { v = v.trim(); var q = new URLSearchParams(location.search); if (/^[0-9a-f]{8}$/.test(v) && v !== '2ed57654' && q.get('v') !== v) { q.set('v', v); location.replace(location.pathname + '?' + q + location.hash); } }).catch(function () {});</script>
+fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) { v = v.trim(); var q = new URLSearchParams(location.search); if (/^[0-9a-f]{8}$/.test(v) && v !== '0f15f510' && q.get('v') !== v) { q.set('v', v); location.replace(location.pathname + '?' + q + location.hash); } }).catch(function () {});</script>
 </head>
 <body data-vista="presentacion">
 <a class="saltar" href="#catalogo" data-t="nav.saltar">Ir a los vinos</a>
@@ -116,6 +116,6 @@ fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(function (r) { re
   <div class="ficha-nav"><button type="button" class="a-rocola" id="ficha-volver"></button><button type="button" id="ficha-ant" class="redondo">←</button><button type="button" id="ficha-sig" class="redondo">→</button><button type="button" class="redondo" id="ficha-x">✕</button></div>
   <div class="costado" id="costado" aria-hidden="true" hidden><span class="logo-vda"></span></div>
 </dialog>
-<script type="module" src="js-2ed57654/main.js"></script>
+<script type="module" src="js-0f15f510/main.js"></script>
 </body>
 </html>

@@ -51,12 +51,14 @@ export function crearPresentacion({ dlg, rollo, cont, datos, quieto, vitrina }) 
   new ResizeObserver(medir).observe(rollo);
 
   // ---------- dónde está la botella en cada capítulo
+  const COPA = (v) => (v ? { ccx: .60, ccy: .49, calto: .40 } : { ccx: .40, ccy: .60, calto: .62 });
   const POSE = {
-    portada(p, v) { return v ? { cx: .5, cy: .345, alto: .56, giro: p * 1.2 } : { cx: .32, cy: .5, alto: .90, giro: p * 1.2 }; },
-    copa(p, v) { const a = suave(tramo(p, 0, .26)), b = tramo(p, .27, .80), z = suave(tramo(p, .82, 1)), k = a * (1 - z), q = v ? { ccx: .56, ccy: .43, calto: .42 } : { ccx: .40, ccy: .60, calto: .62 };
-      return { cx: mezcla(v ? .5 : .32, v ? .26 : .17, k), cy: v ? .345 : .5, alto: mezcla(v ? .56 : .90, v ? .46 : .74, k), giro: 1.2 + a * 5.083, rz: -k * 1.86, sirve: k, copa: suave(tramo(p, .02, .26)), nivel: suave(b) * .98, chorro: tramo(p, .24, .28) * (1 - tramo(p, .79, .82)), abierta: tramo(p, .06, .26) * (1 - tramo(p, .90, 1)), ...q }; },
-    aromas(p, v) { const o = suave(tramo(p, 0, .22)); return { cx: mezcla(v ? .5 : .32, v ? .5 : .72, o), cy: v ? .36 : .5, alto: mezcla(v ? .56 : .90, v ? .46 : .74, o), giro: 6.283 + p * 6.283, frutas: tramo(p, .10, .80), copa: 1 - suave(tramo(p, 0, .16)), nivel: .98, ...(v ? { ccx: .56, ccy: .43, calto: .42 } : { ccx: .40, ccy: .60, calto: .62 }) }; },
-    boca(p, v) { return { cx: v ? .5 : .72, cy: v ? .36 : .5, alto: v ? .46 : .74, giro: 12.566 + p * 1.5, frutas: 1 }; },
+    portada(p, v) { return v ? { cx: .5, cy: .345, alto: .56, giro: p * .16, orbita: p * .8 } : { cx: .32, cy: .5, alto: .90, giro: p * .16, orbita: p * .8 }; },
+    // la botella se inclina, sirve y sale por la izquierda; la copa queda sola, al centro
+    copa(p, v) { const a = suave(tramo(p, 0, .24)), b = tramo(p, .26, .76), z = suave(tramo(p, .79, .96)), c = COPA(v);
+      return { cx: mezcla(v ? .5 : .32, v ? -.75 : -.40, z), cy: mezcla(v ? .345 : .5, v ? .22 : .30, a), alto: mezcla(v ? .56 : .90, v ? .40 : .70, a), giro: mezcla(.16, -.25, a), rz: -a * 1.86 + z * .5, sirve: a * (1 - z), copa: suave(tramo(p, .04, .24)), nivel: suave(b) * .98, chorro: tramo(p, .235, .27) * (1 - tramo(p, .75, .78)), abierta: tramo(p, .05, .24), ...c, ccx: mezcla(c.ccx, v ? .5 : .33, z), calto: c.calto * (1 + z * .07) }; },
+    aromas(p, v) { const o = suave(tramo(p, .03, .20)), c = COPA(v); return { cx: mezcla(v ? -.75 : -.40, v ? .5 : .72, o), cy: v ? .37 : .5, alto: v ? .46 : .74, giro: -2.2 * (1 - o) + p * .14, orbita: p * 1.7, frutas: tramo(p, .16, .82), copa: 1 - suave(tramo(p, 0, .15)), nivel: .98, ...c, ccx: v ? .5 : .33, calto: c.calto * 1.07 }; },
+    boca(p, v) { return { cx: v ? .5 : .72, cy: v ? .37 : .5, alto: v ? .46 : .74, giro: .14, orbita: 1.7 + p * .3, frutas: 1 }; },
     una(p, v) { return { cx: v ? .5 : .30, cy: v ? .36 : .5, alto: v ? .58 : .96, giro: 1.2 + p * 5.083 }; },
     caja(p, v) { return { cx: .5, cy: v ? -.6 : -.75, alto: .6, giro: 0, pallet: 1, arma: armado(p), pgiro: mezcla(-.55, .35, p) }; },
     cierre(p, v) { return v ? { cx: .5, cy: .32, alto: .50, giro: 0 } : { cx: .30, cy: .5, alto: .88, giro: 0 }; },
@@ -69,7 +71,7 @@ export function crearPresentacion({ dlg, rollo, cont, datos, quieto, vitrina }) 
   const partes = (raizC, sel, p) => $$(sel, raizC).forEach((x, i, L) => { x.style.setProperty('--v', suave(limitar(p * (L.length + 3) - i, 0, 3) / 3).toFixed(3)); });
   const HACE = {
     copa(c, p) { partes(c.f, '.pal', tramo(p, .24, .80)); $('.lado', c.f).style.setProperty('--v', tramo(p, .08, .24)); },
-    aromas(c, p) { const L = $$('.olores li', c.f); L.forEach((x, i) => x.style.setProperty('--v', suave(tramo(p, .14 + i / L.length * .5, .30 + i / L.length * .5)).toFixed(3))); $('.lado', c.f).style.setProperty('--v', tramo(p, .02, .14)); $('.literal', c.f).style.setProperty('--v', tramo(p, .66, .82)); },
+    aromas(c, p) { const L = $$('.olores li', c.f); L.forEach((x, i) => x.style.setProperty('--v', suave(tramo(p, .22 + i / L.length * .44, .36 + i / L.length * .44)).toFixed(3))); $('.lado', c.f).style.setProperty('--v', tramo(p, .17, .27)); $('.literal', c.f).style.setProperty('--v', tramo(p, .68, .84)); },
     boca(c, p, e) { c.f.style.setProperty('--mar', suave(tramo(e, .30, 1.12)).toFixed(4)); partes(c.f, '.pal', tramo(p, .12, .86)); $('.centro', c.f).style.setProperty('--v', tramo(p, 0, .14)); },
     una(c, p) { partes(c.f, '.pal', tramo(p, .05, .5)); $('.lado', c.f).style.setProperty('--v', tramo(p, 0, .12)); $('.literal', c.f).style.setProperty('--v', tramo(p, .4, .6)); },
     numeros(c, p, e) { const k = limitar((e - .55) / .45) * .25 + p * .75; $$('.dato', c.f).forEach((x, i) => { const q = tramo(k, .08 + i * .15, .42 + i * .15); x.style.setProperty('--v', q.toFixed(3)); const ab = $('.abre', x); if (ab) ab.setAttribute('d', porcion(Math.max(.02, +ab.dataset.valor * suave(q)))); const S = $$('.si', x); S.forEach((s) => { s.style.setProperty('--v', tramo(q * (S.length + 2), +s.dataset.n, +s.dataset.n + 2).toFixed(2)); }); const g = $('.gota', x); if (g) g.setAttribute('transform', `translate(${mezcla(14, +g.dataset.x, suave(q)).toFixed(1)} 0)`); const n = $('.num', x); n.dataset.coma = D.i === 'en' ? '.' : ','; cuentaNum(n, q); }); },
@@ -84,7 +86,8 @@ export function crearPresentacion({ dlg, rollo, cont, datos, quieto, vitrina }) 
     if (!vivo) return; requestAnimationFrame(cuadro); const dt = Math.min(.12, (t - ta) / 1000 || .016); ta = t; const y = rollo.scrollTop, d = y - ys; if (Math.abs(d) < .3 && !sucio) return; ys = quieto || Math.abs(d) < .3 || Math.abs(d) > alto * 4 ? y : ys + d * (1 - Math.exp(-dt * 10)); sucio = Math.abs(y - ys) >= .3; aplicar(ys);
   }
   function aplicar(y) {
-    const v = vitrina()?.vertical() ?? innerWidth / innerHeight < .9; let S = null, tapa = false; const E = caps.map((c) => { const p = limitar((y - c.y) / Math.max(1, c.h - alto)), e = (y + alto - c.y) / alto; if (e > 0 && y < c.y + c.h) HACE[c.id]?.(c, p, e); if (c.opaco && c.y <= y + .5 && c.y + c.h >= y + alto - .5) tapa = true; return { c, p, e }; });
+    const v = vitrina()?.vertical() ?? innerWidth / innerHeight < .9; let S = null, tapa = false; const E = caps.map((c) => { const p = limitar((y - c.y) / Math.max(1, c.h - alto)), e = (y + alto - c.y) / alto; if (e > 0 && y < c.y + c.h) HACE[c.id]?.(c, p, e); if (!c.opaco && c.id !== 'boca' && c.id !== 'cierre') c.f.style.opacity = (1 - tramo(y - (c.y + c.h - alto), 0, alto * .24)).toFixed(3);      // el texto se va antes de cruzarse con la botella
+      if (c.opaco && c.y <= y + .5 && c.y + c.h >= y + alto - .5) tapa = true; return { c, p, e }; });
     // la botella: capítulos transparentes, con pasaje suave entre uno y el siguiente
     const T = E.filter((q) => POSE[q.c.id]); for (let i = 0; i < T.length; i++) { const a = T[i], b = T[i + 1], fin = a.c.y + a.c.h - alto; if (y <= fin || !b) { S = pose(a.c, a.p, v); break; } if (y < b.c.y) { const k = suave(limitar((y - fin) / (b.c.y - fin))), A = pose(a.c, 1, v), B = pose(b.c, 0, v); B.giro = A.giro + Math.atan2(Math.sin(B.giro - A.giro), Math.cos(B.giro - A.giro)); S = {}; for (const q in A) S[q] = mezcla(A[q], B[q], k); break; } }
     if (S) { vitrina()?.poner(S, !tapa); dlg.style.setProperty('--campo', suave(tramo(S.pallet ?? 0, .1, .9)).toFixed(3)); } const ac = E.filter((q) => q.e > .5).at(-1); if (ac && dlg.dataset.cap !== ac.c.id) dlg.dataset.cap = ac.c.id;

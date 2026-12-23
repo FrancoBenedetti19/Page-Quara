@@ -32,8 +32,8 @@ export async function crearMundo({ canvas, seccion, ids, fotos, metas, dorso, da
   let enViaje = false; const mira = new THREE.Vector3();
   // La cámara mira la rueda un poco desde arriba, para que se vea el círculo entero; los vinos de adelante apoyan justo sobre el cartel.
   function encuadrar() {
-    const { visor, tope, alto } = medidasPantalla(), a = vw / vh, elev = (vertical ? 23 : 14) * Math.PI / 180, libre = alto - visor - tope, ancho = vertical ? roc.RAD * 2 - 2.4 : roc.RAD * 2 + 3.6, prueba = new THREE.Vector3(), en = (y, z) => (.5 - prueba.set(0, y, z).project(cam).y * .5) * vh; let D = Math.max(ancho / 2 / (TAN * a), 13);
-    const poner = (y) => { cam.position.set(0, y + Math.sin(elev) * D, Math.cos(elev) * D); cam.lookAt(0, y, 0); cam.updateMatrixWorld(); mira.set(0, y, 0); }, base = alto - visor - (vertical ? 26 : 20); cam.aspect = a; cam.updateProjectionMatrix();
+    const { visor, tope, alto } = medidasPantalla(), a = vw / vh, elev = (vertical ? 21 : 13) * Math.PI / 180, libre = alto - visor - tope, ancho = vertical ? roc.RAD * 2 - 2.4 : roc.RAD * 2 + 3.6, prueba = new THREE.Vector3(), en = (y, z) => (.5 - prueba.set(0, y, z).project(cam).y * .5) * vh; let D = Math.max(ancho / 2 / (TAN * a), 13);
+    const poner = (y) => { cam.position.set(0, y + Math.sin(elev) * D, Math.cos(elev) * D); cam.lookAt(0, cam.position.y, 0); cam.updateMatrixWorld(); mira.set(0, y, 0); }, base = alto - visor - (vertical ? 66 : 20); cam.aspect = a; cam.setViewOffset(vw, vh, 0, vh * Math.tan(elev) / (2 * TAN), vw, vh);
     for (let k = 0; k < 14; k++) { let lo = -6, hi = 9; for (let i = 0; i < 16; i++) { const m = (lo + hi) / 2; poner(m); if (en(0, roc.RAD + .5) < base) lo = m; else hi = m; } if (en(roc.alto, roc.RAD) > tope + libre * .10 && en(roc.alto, -roc.RAD) > tope - 6) break; D *= 1.05; }
     cam.userData.base = cam.position.clone(); const f = roc.fondo.material.uniforms; f.r.value = a / (960 / 593); f.z.value = vertical ? 1.0 : 1.12; f.c.value.set(vertical ? .46 : .5, vertical ? .60 : .56);
   }
@@ -49,7 +49,7 @@ export async function crearMundo({ canvas, seccion, ids, fotos, metas, dorso, da
   const punt = { x: 0, y: 0, sx: 0, sy: 0 }; let sel = -1, giro = 0, vgiro = 0, incl = 0, tomado = null, x0 = 0, y0 = 0, movio = 0, listoParaTocar = false, ang = 0, meta = 0, vang = 0, quietud = 0;
   function caja2d(i) { const b = roc?.botellas[i]; if (!b) return null; b.grupo.updateMatrixWorld(); const f = (x, y) => { const q = new THREE.Vector3(x, y, 0).applyMatrix4(b.grupo.matrixWorld).project(cam); return [(q.x * .5 + .5) * vw, (.5 - q.y * .5) * vh]; }, [cx, y1] = f(0, ALTO), [, y2] = f(0, 0), [x2] = f(.44, ALTO * .4); return { x: cx, w: Math.abs(x2 - cx), y1, y2, z: b.grupo.position.z }; }
   function bajo(x, y) { let r = -1, z = -1e9; ids.forEach((_, i) => { const c = caja2d(i); if (c && Math.abs(x - c.x) < c.w * 1.06 && y > c.y1 - 5 && y < c.y2 + 8) { const p = c.z + (i === sel ? 1 : 0); if (p > z) { z = p; r = i; } } }); return r; }
-  function sacar(i, avisar = true) { if (i === sel) return; sel = i; giro = 0; vgiro = 0; incl = 0; sucio = true; quietud = 0; clearTimeout(sacar.t); if (i >= 0) { const lento = nivel > 1; if (!lento) roc.dorso(i); sacar.t = setTimeout(() => { if (lento && sel === i) { roc.dorso(i, false); sucio = true; } pedirViaje(ids[i]); }, lento ? 750 : 160); } if (avisar) alSobresalir(i < 0 ? null : ids[i]); }
+  function sacar(i, avisar = true) { if (i === sel) return; sel = i; giro = 0; vgiro = 0; incl = 0; sucio = true; quietud = 0; clearTimeout(sacar.t); if (i >= 0) { const lento = nivel >= 3; if (!lento) roc.dorso(i); sacar.t = setTimeout(() => { if (lento && sel === i) { roc.dorso(i, false); sucio = true; } pedirViaje(ids[i]); }, lento ? 750 : 160); } if (avisar) alSobresalir(i < 0 ? null : ids[i]); }
   const soltar = () => sacar(-1), traer = (i) => { meta = roc.alFrente(i, ang); vang = 0; quietud = 0; sucio = true; };
   // las flechas pasan varios vinos de una vez
   function pasar(d) { soltar(); const p = roc.PASO, k = vertical ? 3 : 4; meta = (Math.round(meta / p) - d * k) * p; vang = 0; quietud = 0; sucio = true; }
@@ -69,12 +69,12 @@ export async function crearMundo({ canvas, seccion, ids, fotos, metas, dorso, da
   let tiempo = 0, toque = performance.now(); for (const ev of ['scroll', 'pointermove', 'touchmove', 'pointerdown', 'keydown']) addEventListener(ev, () => { toque = performance.now(); }, { passive: true });
   let ys = scrollY, t0 = performance.now(), activo = true, cuadros = 0, prende = 0, VJ = null, f = 0, dibujo = false, ultimo = '';
   const avance = (y) => limitar((y - seccion.offsetTop) / Math.max(1, seccion.offsetHeight - vh));
-  function mirar(px, py) { const b = cam.userData.base; if (!b) return; cam.position.set(b.x + px * (vertical ? .15 : .7), b.y - py * .3, b.z); cam.lookAt(mira.x + px * .12, mira.y, 0); cam.updateMatrixWorld(); const u = roc.fondo.material.uniforms; u.c.value.x = (vertical ? .46 : .5) + px * .012 - Math.sin(ang) * .0; }
+  function mirar(px, py) { const b = cam.userData.base; if (!b) return; cam.position.set(b.x + px * (vertical ? .15 : .7), b.y - py * .3, b.z); cam.lookAt(px * .12, cam.position.y, 0); cam.updateMatrixWorld(); const u = roc.fondo.material.uniforms; u.c.value.x = (vertical ? .46 : .5) + px * .012 - Math.sin(ang) * .0; }
   // En equipos lentos la mesa y el fondo se dibujan una sola vez; después solo se mueven las botellas.
   const foto = { t: null, clave: '', esc: new THREE.Scene(), cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1) }; { const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { t: { value: null }, z: { value: 1 } }, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 v; uniform float z; void main(){ v = (uv - .5) / z + .5; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: 'uniform sampler2D t; varying vec2 v; void main(){ gl_FragColor = vec4(texture2D(t, v).rgb, 1.); }' })); q.frustumCulled = false; foto.esc.add(q); foto.q = q; }
   function guardarFoto(s) { if (foto.t?.image.width !== s.x || foto.t?.image.height !== s.y) { foto.t?.dispose(); foto.t = new THREE.FramebufferTexture(s.x, s.y); foto.t.colorSpace = THREE.NoColorSpace; foto.t.minFilter = foto.t.magFilter = THREE.LinearFilter; foto.q.material.uniforms.t.value = foto.t; } R.copyFramebufferToTexture(foto.t); }
   function pintarSalon() {
-    if (nivel < 2 || prende < 1 || !roc || VJ) { foto.clave = ''; R.render(escena, cam); return; }
+    if (nivel < 3 || prende < 1 || !roc || VJ) { foto.clave = ''; R.render(escena, cam); return; }
     const s = R.getDrawingBufferSize(new THREE.Vector2()), clave = [s.x, s.y, mira.y].join('|');
     if (foto.clave !== clave) { foto.clave = clave; cam.layers.set(0); R.clear(); R.render(escena, cam); guardarFoto(s); }
     else R.render(foto.esc, foto.cam);
@@ -82,7 +82,7 @@ export async function crearMundo({ canvas, seccion, ids, fotos, metas, dorso, da
   }
   function pintar(dt) {
     const px = punt.sx, py = punt.sy, film = nivel >= 3 && conVina; if (pelicula) pelicula.dibujar(Math.min(f, .785), film ? 1 - suave(tramo(f, .80, .93)) : 0); if (film && f < .79) return false;      // lo que sigue en la película es el paisaje de la otra versión
-    let vivo = false; if (roc) { mirar(px, py); const o = { ang: ang + (1 - prende) ** 3 * 2.6, sel, giro, inclina: incl, px, camara: cam, liviana: nivel > 1, vertical }; let d = dt; do { const q = Math.min(d, .03); vivo = roc.mover(q, o); d -= q; } while (d > .002); }
+    let vivo = false; if (roc) { mirar(px, py); const o = { ang: ang + (1 - prende) ** 3 * 2.6, sel, giro, inclina: incl, px, camara: cam, liviana: nivel >= 3, vertical }; let d = dt; do { const q = Math.min(d, .03); vivo = roc.mover(q, o); d -= q; } while (d > .002); }
     R.clear();
     if (VJ) {
       const s = R.getDrawingBufferSize(new THREE.Vector2()); if (!VJ.foto) { VJ.foto = true; pintarSalon(); guardarFoto(s); foto.clave = ''; R.clear(); }      // la rocola queda congelada mientras se disuelve

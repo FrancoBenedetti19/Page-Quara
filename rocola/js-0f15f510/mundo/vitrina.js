@@ -7,7 +7,7 @@ import { crearCopa } from './copa.js';
 import { crearCaja, crearPallet, carasDe } from './caja.js';
 import { textura, limitar, mezcla, suave, tramo, CHICO } from './recursos.js';
 const TAN = Math.tan(12 * Math.PI / 180), DIST = 14, ALTURA = 2 * DIST * TAN;       // lo que se ve de alto en el plano de la botella
-export const REPOSO = { cx: .5, cy: .5, alto: .9, giro: 0, rz: 0, frutas: 0, abren: 1, copa: 0, nivel: 0, chorro: 0, abierta: 0, ccx: .5, ccy: .6, calto: .6, sirve: 0, llama: 0, pallet: 0, arma: 0, pgiro: 0 };
+export const REPOSO = { cx: .5, cy: .5, alto: .9, giro: 0, rz: 0, frutas: 0, abren: 1, orbita: 0, copa: 0, nivel: 0, chorro: 0, abierta: 0, ccx: .5, ccy: .6, calto: .6, sirve: 0, llama: 0, pallet: 0, arma: 0, pgiro: 0 };
 
 export function crearVitrina(canvas, metas, dorso, quieto) {
   const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }), esc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, .1, 60), cache = new Map(), frutas = new Map(); cam.position.z = DIST;
@@ -33,11 +33,11 @@ export function crearVitrina(canvas, metas, dorso, quieto) {
     if (!vivo) return; requestAnimationFrame(cuadro); if (!act || !visible) { ult = t; return; } const dt = Math.min(.1, (t - ult) / 1000 || .016), T = quieto ? 0 : t / 1000; ult = t;
     if (tomado === null) { if (Math.abs(vel) > .0006) { mano += vel; vel *= Math.exp(-dt * 3); } else mano += (Math.round(mano / 6.2832) * 6.2832 - mano) * (1 - Math.exp(-dt * .9)); } entra *= Math.exp(-dt * 3.4); if (entra < .002) entra = 0;
     const s = S.alto * ALTURA / (ALTO * 1.02), x = enX(S.cx), y = enY(S.cy) - entra * .7, m = s * ALTO / 2;
-    let px = x, py = y; const cs = S.calto * ALTURA / copa.alto, gx = enX(S.ccx), gy = enY(S.ccy) - S.calto * ALTURA / 2 - (1 - S.copa) * ALTURA;
-    if (S.sirve > 0) { const rz = S.rz, bx = gx - .10 * cs, by = gy + copa.alto * cs + .24 * cs, cxs = bx - Math.sin(-rz) * m * .888, cys = by - Math.cos(rz) * m * .888; px = mezcla(x, cxs, S.sirve); py = mezcla(y, cys, S.sirve); }
+    let px = x, py = y; const cs = S.calto * ALTURA / copa.alto, gx = enX(S.ccx), gf = enY(S.ccy) - S.calto * ALTURA / 2, gy = gf - (1 - S.copa) * ALTURA;      // gf: donde queda la copa ya apoyada
+    if (S.sirve > 0) { const rz = S.rz, bx = gx - .10 * cs, by = gf + copa.alto * cs + .24 * cs, cxs = bx - Math.sin(-rz) * m * .888, cys = by - Math.cos(rz) * m * .888; px = mezcla(x, cxs, S.sirve); py = mezcla(y, cys, S.sirve); }
     pivote.position.set(px, py, 0); pivote.rotation.z = S.rz; pivote.scale.setScalar(s); act.grupo.position.y = -ALTO / 2; act.malla.rotation.y = S.giro + mano - entra * 3.4 + Math.atan2(px, DIST); act.u.uLuz.value = -.7 + Math.sin(S.giro * .5 + mano * .4) * .3; act.sombra.visible = Math.abs(S.rz) < .02 && S.copa < .02; act.destapar(S.abierta > 0 ? 1 : 0, color, S.abierta * 4);
     base.position.set(x, y - m, 0); base.scale.setScalar(s);
-    if (fr) fr.mover(S.frutas, S.giro * .25 + mano * .12, T - tf, { x: 0, y: ALTO * .5 }, { x: 0, y: ALTO * .54, z: 0 }, (vertical() ? .92 : .98) * S.abren, 2, vertical(), 0);
+    if (fr) fr.mover(S.frutas, S.orbita + mano * .12, T - tf, { x: 0, y: ALTO * .5 }, { x: 0, y: ALTO * .54, z: 0 }, (vertical() ? .92 : .98) * S.abren, 2, vertical(), 0);
     if (llama) { if (id_ === 'quara-single-vineyard') moverLlama(t, dt, s); else llama.grupo.visible = false; }
     copa.grupo.visible = S.copa > .005; if (copa.grupo.visible) { copa.grupo.position.set(gx, gy, 0); copa.grupo.scale.setScalar(cs); copa.grupo.rotation.set(.16, 0, Math.sin(T * 2.2) * .012 * S.nivel); copa.servir(S.nivel, mezcla(.25, 1, S.chorro), T, color, claro); }
     chorro.visible = S.chorro > .02; if (chorro.visible) { const a = gy + copa.alto * cs + .23 * cs, b = gy + copa.superficie(S.nivel) * cs, l = (a - b) * S.chorro; chorro.position.set(gx - .075 * cs, a - l / 2, .02); chorro.scale.set(.040 * cs, l, .040 * cs); }
