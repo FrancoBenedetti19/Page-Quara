@@ -27,7 +27,7 @@ export async function crearMundo({ canvas, seccion, ids, fotos, metas, dorso, da
   const listaRocola = crearRueda(R, { ids, metas, dorso, sombras, fotos }).then((r) => { roc = r; escena.add(r.grupo); r.cargar.then(() => { sucio = true; }); medir(); });
 
   // ---- viaje: se carga después, sin frenar la entrada
-  let viaje = null; const resto = (async () => { await listaRocola; await roc.cargar; const m = await import('./viaje.js'); viaje = Object.assign(await m.crearViaje(R, { metas, datos: datosViaje, sombras }), { DURA: m.DURA }); viaje.medir(vw / vh); await pedirViaje(ids[0]); viaje.capa('todo'); viaje.mover(4.2, { x: .5, y: .5, alto: .5, giro: 0 }); R.compile(viaje.escena, viaje.cam); })().catch((e) => console.error('Carga 3D', e));
+  let viaje = null; const resto = (async () => { await listaRocola; await roc.cargar; const m = await import('./viaje.js'); viaje = Object.assign(await m.crearViaje(R, { metas, datos: datosViaje, sombras, liviano: plano }), { DURA: m.DURA }); viaje.medir(vw / vh); await pedirViaje(ids[0]); viaje.capa('todo'); viaje.mover(4.2, { x: .5, y: .5, alto: .5, giro: 0 }); R.compile(viaje.escena, viaje.cam); })().catch((e) => console.error('Carga 3D', e));
   let pedido = null, cola = Promise.resolve(); const pedirViaje = (id) => { if (!viaje || pedido === id) return cola; pedido = id; return (cola = cola.then(() => (pedido === id ? viaje.preparar(id) : null))); };
 
   let enViaje = false; const mira = new THREE.Vector3();

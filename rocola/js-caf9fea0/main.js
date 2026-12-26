@@ -13,7 +13,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 
 let guardado = null; try { guardado = localStorage.getItem('idioma'); } catch {}
 let idioma = params.get('lang') || guardado || 'es'; if (!['es', 'en'].includes(idioma)) idioma = 'es';
-const [es, en, { vinos }, { marcas, acentos }, metas, { frases }, capitulos] = await Promise.all([json('i18n-d904e385/es.json'), json('i18n-d904e385/en.json'), json('data-d904e385/vinos.json'), json('data-d904e385/marcas.json'), json('data-d904e385/botellas.json'), json('data-d904e385/frases.json'), json('data-d904e385/capitulos.json')]);
+const [es, en, { vinos }, { marcas, acentos }, metas, { frases }, capitulos] = await Promise.all([json('i18n-caf9fea0/es.json'), json('i18n-caf9fea0/en.json'), json('data-caf9fea0/vinos.json'), json('data-caf9fea0/marcas.json'), json('data-caf9fea0/botellas.json'), json('data-caf9fea0/frases.json'), json('data-caf9fea0/capitulos.json')]);
 const textos = { es, en };
 const t = (k, v = {}) => { const s = k.split('.').reduce((o, p) => o?.[p], textos[idioma]) ?? k; return s.replace(/\{(\w+)\}/g, (_, n) => v[n] ?? ''); };
 const l = (v, k) => (idioma === 'en' && v[k + '_en']) || v[k] || '';
